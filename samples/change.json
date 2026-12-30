@@ -1,0 +1,17 @@
+{
+  "opt:minutes": 180,
+  "opt:fitness": true,
+  "note:2027-01-15": "练习样例，复盘阅读",
+  "fit:2027-01-15:shoulders": "done",
+  "fit:2027-01-15:chest": null,
+  "extra:1-review": "本月精读四篇阅读并逐题订正",
+  "task:u_demo": {
+    "id": "u_demo",
+    "date": "2027-01-16",
+    "origin": "2027-01-16",
+    "subject": "extra",
+    "title": "核对本周错题",
+    "detail": "挑两道错题，写明原文依据。",
+    "mins": 25
+  }
+}

@@ -1,0 +1,73 @@
+/* Bottom sheets and desktop dialogs */
+.sheet{border:0;padding:0;border-radius:25px;max-width:min(520px,calc(100vw - 36px));width:100%;max-height:90vh;max-height:min(88dvh,900px);overflow:hidden;color:var(--ink);background:var(--paper);box-shadow:0 18px 85px #092d2d36;margin:auto}
+.sheet.wide{max-width:min(615px,calc(100vw - 36px))}.sheet[open]{animation:appear .16s ease-out}
+.sheet::backdrop{background:rgba(11,38,37,.37);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.sheetinner{display:flex;flex-direction:column;max-height:90vh;max-height:min(88dvh,900px)}
+.sheethead{flex-shrink:0;padding:17px 20px 14px 26px;border-bottom:1px solid var(--line)}
+.sheethead h2{font-size:1.19rem;font-weight:680}
+.sheetbody{flex:1;padding:22px 26px 25px;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.sheetfoot{padding:16px 26px 20px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:flex-end;gap:11px;flex-shrink:0}
+.sheetfoot .btn{min-height:46px;font-size:1rem;border-radius:13px}
+.sheetbody .message{margin-block:15px 0}
+.sheetbody .detailRow{margin-top:14px;min-height:52px;padding-top:17px;padding-bottom:3px;font-size:.935rem}
+.sheetbody .routeLine:first-child{border-top:0;padding-top:0}.sheetbody .routegroup{margin-top:24px;border-top:1px solid var(--line);padding-top:14px}
+.sheetbody .helptext{font-size:.925rem;margin-block:8px 12px}
+.detailTitle{font-size:1.36rem;overflow-wrap:anywhere;margin:14px 0 11px}
+.instruction{font-size:1rem;line-height:1.9;white-space:pre-line;overflow-wrap:anywhere}
+.bookshortcut{padding:16px;border-radius:15px;border:1px solid var(--line);margin:17px 0}
+.bookshortcut>button{display:flex;gap:13px;align-items:center;width:100%}
+.bookshortcut>button span:not(.bookspine)>small{margin-top:4px;display:block}
+.bookshortcut>.ext{margin:12px 0 -4px}
+.secondaryActions{gap:6px;margin-top:16px}
+.detailcopy h3{font-size:1.025rem;margin:20px 0 7px}
+.detailcopy:first-child h3:first-child{margin-top:0}
+.detailcopy p,.reassign p,.confirmbox p{font-size:.96rem;line-height:1.79;margin-bottom:12px}
+.coursecard,.subbox,.confirmbox{margin:16px 0;padding:15px 16px;background:var(--tint);border-radius:15px}
+.coursecard .ext{font-size:1rem;font-weight:590}
+.sheetbook{border-bottom:1px solid var(--line);padding-bottom:20px}
+.selectedschool{margin:21px 0 0}.selectedschool span{display:flex;align-items:center;gap:5px;margin-top:6px;font-size:.9rem;color:var(--muted)}
+.subbox .bookNames{margin:10px 0;gap:6px}.bookNames span{color:var(--accent);background:var(--paper);min-height:32px;padding:6px 9px}
+form{margin:0}.formgrid{display:flex;flex-direction:column;gap:16px}
+.formgrid label,.formlabel{display:flex;flex-direction:column;gap:7px;font-size:.925rem;font-weight:550;color:var(--text);min-width:0}
+.sheetbody>.formlabel{margin-top:16px}
+input:not([type=file],[type=checkbox]),select,textarea{display:block;min-width:0;max-width:100%;width:100%;height:auto;min-height:46px;background-color:var(--paper);border:1px solid var(--line2);border-radius:12px;padding:11px 13px;line-height:1.5;font-size:1rem;color:var(--ink);font-weight:420}
+textarea{resize:vertical;line-height:1.8}textarea.writing{margin-bottom:6px}
+input[type=date]{-webkit-appearance:none;appearance:none;text-align:left;min-width:0}input[type=date]::-webkit-date-and-time-value{text-align:left}
+input:read-only{background-color:var(--mist)}input::placeholder,textarea::placeholder{color:var(--muted);opacity:.87}
+select{appearance:none;-webkit-appearance:none;padding-right:35px;text-overflow:ellipsis;white-space:nowrap;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 18 18' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='m4 7 5 5 5-5' fill='none' stroke='%236e9086' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:18px 18px;background-position:right 12px center}
+.formgrid>.fieldhint,.formgrid>.softtext{margin-top:-9px}
+.formgrid .fieldtriple+.fieldhint,.formgrid .formlabel+.between{margin-top:7px}
+.fieldpair,.fieldtriple{display:grid;gap:12px;align-items:end;grid-template-columns:repeat(2,minmax(0,1fr))}
+.fieldtriple{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.settingsform{padding-top:7px}.settingsform .scorehead{margin-bottom:10px}.scorehead strong{color:var(--accent)}
+.themebar{margin-top:10px}
+.choices{display:flex;flex-direction:column;gap:12px}
+.choices button{display:flex;align-items:center;gap:13px;min-height:76px;border:1px solid var(--line2);padding:14px;border-radius:16px;color:var(--text);width:100%}
+.choices button span{flex:1}.choices button strong{font-size:1rem}.choices button small{line-height:1.6;margin-top:4px;display:block}
+.choices button.picked{background:var(--tint);border-color:var(--accent);color:var(--accent)}
+.reassign{margin-top:19px;border-top:1px solid var(--line);padding-top:16px}
+.checklabel{display:flex;align-items:center;gap:9px;font-size:1rem;font-weight:580;cursor:pointer}
+.checklabel input{width:21px;height:21px;accent-color:var(--accent);margin:0;flex-shrink:0}
+.reassign p,.confirmbox p{font-size:.91rem;margin:8px 0;color:var(--muted)}
+.moveitem,.holidaylist button{display:flex;align-items:center;gap:12px;min-height:45px;border-bottom:1px solid var(--line);font-size:.9rem;padding:8px 0;width:100%}
+.moveitem b{color:var(--accent);flex-shrink:0;font-weight:550}.moveitem span,.holidaylist button span{flex:1;overflow-wrap:anywhere}
+.moveitem small,.holidaylist button small{font-size:.85rem;white-space:nowrap}
+.holidaylist{margin:8px 0 12px}.holidaylist button{gap:10px;min-height:50px}
+.holidaylist strong{min-width:53px}.holidaylist svg{color:var(--muted)}
+.cloudinfo{display:flex;gap:13px;padding:18px;border-radius:16px;background:var(--tint);align-items:flex-start;color:var(--accent);margin-bottom:14px}
+.cloudinfo strong{color:var(--accent)}.cloudinfo p{font-size:.91rem;margin-top:4px}
+.backupButtons .btn{flex:1;min-height:45px}.backupButtons{margin-top:14px}
+.toast{position:fixed;z-index:20;left:50%;bottom:36px;transform:translateX(-50%);border-radius:14px;background:#183d36;color:#f0fffa;font-size:.93rem;font-weight:470;padding:8px 17px;min-height:48px;max-width:calc(100vw - 24px);width:max-content;display:flex;align-items:center;justify-content:space-between;gap:17px;box-shadow:0 6px 30px #17423938}
+.toast button{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;min-height:36px;line-height:1.4;font-weight:610;color:#aeebcd}
+@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+
+.formgrid .campusPref .checklabel{flex-direction:row;align-items:center;display:flex;gap:10px}
+.campusPref p{margin:7px 0 0 31px}
+.catchup small{border-radius:8px;color:var(--darkaccent);background:var(--active);padding:3px 8px;font-size:.8rem}
+.saturdayoptions strong{overflow-wrap:anywhere}
+.readingSum,.computedScore{background:var(--tint);padding:14px 15px;border-radius:14px;color:var(--darkaccent);font-size:.92rem;margin-block:12px}
+.readingSum .bar{margin-top:10px;background:var(--line2)}
+.computedScore{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.computedScore strong{font-size:1.35rem}
+

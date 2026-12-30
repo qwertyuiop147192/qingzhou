@@ -1,0 +1,91 @@
+/* Learning outcomes and resources */
+.goalMonths{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));margin-bottom:21px;padding:6px;border-radius:18px;border:1px solid var(--line);background:var(--paper);box-shadow:var(--shadow);gap:6px}
+.goalMonths button{display:flex;align-items:center;justify-content:center;border-radius:12px;min-height:42px;color:var(--text);font-size:.9375rem;font-weight:520;padding-inline:4px}
+.goalMonths button.sel{background:var(--accent);color:var(--bright);font-weight:650}
+.phase{background:linear-gradient(118deg,var(--tint),var(--paper) 90%);border-color:var(--line2)}
+.eyebrow{display:flex;gap:11px;align-items:center;font-size:.9rem;color:var(--muted)}
+.eyebrow .pill{padding:5px 12px}.phase h2{font-size:1.55rem;letter-spacing:-.035em;margin:16px 0 6px}
+.phase p{color:var(--text);font-size:1rem}
+.progressline{gap:15px;margin-top:22px;font-size:.9rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.progressline span,.progressline b{white-space:nowrap}.progressline b{font-size:.915rem;color:var(--accent)}
+.recordgrid>div{display:flex;flex-direction:column;gap:1px}
+.recordgrid>div>span{font-size:1.4rem;font-weight:650;color:var(--strong);line-height:1.5}
+.recordgrid small{font-size:.875rem;font-weight:420}
+.goalPanel{padding-top:21px;padding-bottom:7px}
+.goalPanel .helptext{margin-bottom:5px}
+.modules{padding-bottom:7px}
+.subjectblock{width:100%;display:block;border-bottom:1px solid var(--line);padding:13px 0;text-align:left}
+.subjectblock:last-child{border:0}.subjectblock p{font-size:.915rem;color:var(--muted);margin-top:5px}.subjectblock svg{color:var(--faint)}
+.reflection svg:first-child{color:var(--accent)}
+.annual,.scores,.schoolBox,.resources,.deadlines{padding:20px 22px}
+.annual>.bar{margin:18px 0 12px}
+.routelist button{display:flex;gap:12px;align-items:center;font-size:.925rem;padding:12px 10px;border-radius:10px;width:100%;line-height:1.45;color:var(--text)}
+.routelist .picked{background:var(--tint);color:var(--accent);font-weight:630}
+.routeindex{font-weight:600;min-width:39px;font-variant-numeric:tabular-nums}
+.tinycount{font-size:.83rem;color:var(--muted);margin-left:auto}
+.scores .helptext{font-size:.89rem}
+.targetcard{margin:15px 0 2px;width:100%;border-radius:17px;background:var(--tint);color:var(--text);padding:16px;text-align:left}
+.targetbig,.targetsmall{display:flex;justify-content:space-between;align-items:center;gap:5px}
+.targetbig{font-size:.9rem;color:var(--accent);font-weight:580}
+.targetbig .row{gap:5px}.targetbig b{color:var(--accent);font-size:1.6rem;font-weight:720}
+.targetbig>span{white-space:nowrap}
+.targetsmall{margin-top:13px;border-top:1px solid var(--line2);padding-top:13px}
+.targetsmall span{display:flex;gap:6px;align-items:center;font-size:.875rem}
+.targetsmall i{font-style:normal;color:var(--muted)}
+.noscores{display:flex;align-items:center;gap:9px;justify-content:center;color:var(--muted);margin-top:12px;background:var(--mist);border-radius:12px;padding:16px 4px}
+.resultlist{border-top:1px solid var(--line);margin-top:14px}
+.resultrow{width:100%;display:flex;gap:9px;align-items:center;min-height:58px;border-bottom:1px solid var(--line);padding:12px 0;text-align:left}
+.resultrow:last-child{border-bottom:none}
+.scoredate{font-size:.855rem;color:var(--muted);font-variant-numeric:tabular-nums;flex-shrink:0}
+.resultrow>svg{color:var(--muted)}
+.resultinfo{display:flex;min-width:0;flex:1;flex-direction:column;gap:3px;line-height:1.55}
+.resultinfo strong{font-size:.93rem;overflow-wrap:anywhere}.resultinfo>span{font-size:.835rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scoreNumber{color:var(--accent);font-size:1.05rem;font-weight:700;white-space:nowrap}.scoreNumber small{font-size:.82rem;font-weight:500}
+.scorepct{color:var(--accent);font-size:.92rem}
+.chartarea{margin-block:16px 3px;background:var(--tint);border-radius:15px;padding:16px}
+.chartarea p{font-size:.875rem}.chart{margin-top:15px;display:flex;align-items:flex-end;gap:4px;justify-content:space-evenly}
+.chart>div{flex:1;display:flex;align-items:center;flex-direction:column;gap:5px}
+.chart span{width:56%;max-width:28px;background:var(--accent);border-radius:6px 6px 4px 4px}
+.chart strong,.chart small{font-size:.8rem;font-weight:550}
+.switchtabs{display:flex;align-items:center;justify-content:center;padding:5px;border-radius:14px;gap:4px;background:var(--mist);border:1px solid var(--line);width:100%}
+.switchtabs button{color:var(--muted);font-size:.9375rem;flex:1;min-height:41px;border-radius:10px;white-space:nowrap;display:flex;align-items:center;justify-content:center;font-weight:560;gap:5px;text-align:center}
+.switchtabs button.active{color:var(--accent);font-weight:680;background:var(--paper);box-shadow:0 1px 5px #0f4f3e1b}
+.shelfhead{margin-top:22px}.shelfhead>span{font-size:.875rem;color:var(--muted)}
+.shelf{padding:22px 23px}.shelf .helptext{margin-bottom:20px}
+.tilegroup{display:flex;flex-direction:column;gap:14px}
+.booktile{display:flex;flex-direction:column;border:1px solid var(--line2);border-radius:18px;padding:18px 19px 8px;background:var(--paper)}
+.booklink{display:flex;align-items:center;gap:19px;width:100%;padding-bottom:15px;text-align:left}
+.booklink>svg,.bookshortcut button>svg{color:var(--muted);margin-left:auto}
+.bookinfo{display:flex;flex-direction:column;gap:5px;min-width:0}
+.bookinfo h3{font-size:1.095rem;font-weight:670;color:var(--ink);margin-bottom:3px;overflow-wrap:anywhere}
+.bookinfo>span{font-size:.908rem;line-height:1.64;color:var(--text);overflow-wrap:anywhere}
+.bookinfo>span:last-child{color:var(--muted);font-size:.875rem}
+.booktail{border-top:1px solid var(--line);padding:5px 0 0;font-size:.875rem;color:var(--muted)}
+.booktail .ready{font-size:.875rem;border-radius:10px;min-height:39px;color:var(--accent);padding-inline:6px;flex-shrink:0}.booktail .ready.isready{background:var(--tint)}
+.bookcover{position:relative;display:flex;align-items:center;justify-content:center;isolation:isolate;width:76px;height:99px;flex-shrink:0;border-radius:4px 8px 7px 4px;box-shadow:inset -1px 0 1px #001d161c,inset 0 -3px 0 #00160820,0 4px 7px #15413314;background:linear-gradient(135deg,var(--cover-a),var(--cover-b));color:#fff8e9;overflow:hidden}
+.bookcover.forest{--cover-a:#489c86;--cover-b:#1a605e}.bookcover.navy{--cover-a:#7192c5;--cover-b:#3e588d}.bookcover.olive{--cover-a:#94a876;--cover-b:#51664c}
+.bookcover.peach{--cover-a:#ec9b69;--cover-b:#b15938}.bookcover.plum{--cover-a:#a4839b;--cover-b:#6c4469}.bookcover.red{--cover-a:#da7868;--cover-b:#a6403c}.bookcover.yellow{--cover-a:#d5a63e;--cover-b:#936922}
+.bookcover:after{content:"";position:absolute;width:82px;height:82px;border:1px solid #ffffff42;border-radius:50%;top:-40px;left:22px;box-shadow:0 0 0 5px #ffffff12,0 0 0 10px #ffffff0f;z-index:-1}
+.bookcover>div{display:flex;flex-direction:column;align-items:center;gap:7px;font-weight:580;font-size:.82rem;line-height:1.25;transform:translateX(2px)}
+.bookcover>i{position:absolute;bottom:3px;height:3px;background:#fff6ddcb;border-radius:5px 1px 1px 5px;left:7px;right:2px}
+.bookspine{position:absolute;top:0;bottom:0;left:0;width:9px;background:linear-gradient(90deg,#171e2138,#ffffff24 58%,#070d0c22 78%,transparent)}
+.bookcover.smaller{width:50px;height:66px}.bookcover.smaller>div>span{display:none}
+.classitem{display:flex;align-items:flex-start;gap:14px;margin-top:6px;padding:17px 0;border-bottom:1px solid var(--line);color:var(--ink)}
+.classitem:first-of-type{margin-top:10px}.classitem:last-child{border:0;padding-bottom:4px}
+.classitem>div{flex:1}.classitem p,.schoolBox p,.resources p,.deadlines p,.coursecard p,.subbox p{font-size:.915rem;line-height:1.73;color:var(--muted);margin-top:5px}
+.classitem>svg{margin-top:5px;color:var(--accent)}.classicon{display:grid;place-items:center;width:40px;height:40px;background:var(--tint);color:var(--accent);border-radius:12px;flex-shrink:0}
+.schoolBox h2,.selectedschool h2{margin-top:6px;font-size:1.28rem}
+.schoolBox .direction{display:flex;align-items:flex-start;gap:7px;color:var(--accent);font-size:.92rem;margin-top:11px;line-height:1.58}
+.direction svg{margin-top:3px}
+.subjectrefs{display:flex;flex-wrap:wrap;gap:6px 12px;padding:14px 0;margin:14px 0;border-block:1px solid var(--line);color:var(--text);font-size:.9rem}
+.subjectrefs span{display:block}
+.schoolBox p.softtext{margin-top:9px;color:var(--muted);font-size:.86rem}
+.sources{margin-top:10px;gap:1px 14px}.sources .ext{font-size:.89rem}
+.savedlink{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0}
+.savedlink div{min-width:0}.savedlink p{margin:0 0 7px;overflow-wrap:anywhere}
+.savedlink:last-child{border:0}.deadlines h2{margin-bottom:12px}
+@media(hover:hover){
+ .goalMonths button:not(.sel):hover,.switchtabs button:not(.active):hover,.routelist button:hover,.miniLinks button:hover,.ready:hover{background:var(--tint);color:var(--accent)}
+ .booktile:hover{border-color:var(--faint)}
+ .classitem[href]:hover strong,.booklink:hover h3,.subjectblock:hover strong,.resultrow:hover strong{color:var(--accent)}
+}

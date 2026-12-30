@@ -1,0 +1,272 @@
+/* Light passes through the dock and surfaces. The background never moves with the text. */
+:root:not([data-finish=plain]){
+ --bg:#d6ecf5;--ink:#122e42;--strong:#0c2941;--text:#284456;--muted:#455e73;--faint:#70849b;
+ --accent:#006e77;--darkaccent:#005867;--line:#234d671f;--line2:#45708635;
+ --paper:rgba(250,254,255,.67);--mist:#eaf3fb80;--tint:#e5f7f9a8;--active:#c2edecc7;
+ --blueglass:#2f7cc42b;--sky:#24568c;--skybg:#d8e9ffca;--orange:#a14719;--orangebg:#ffecddce;
+ --violet:#654193;--violetbg:#eee5ffc9;--gold:#72541e;--goldbg:#fff4d8d6;
+ --l0:#d6ecfa;--l1:#e4f5fa;--l2:#acdeec;--l3:#c2d9f5;--ice:#c0edeb;
+ --rose:#ffddbd;--water:#7ccdd5;--wave:#669ae0;--glint:#fff;
+ --rim:#ffffffae;--rimlow:#ffffff62;--rimhigh:#ffffffec;
+ --glass:rgba(247,253,255,.49);--shine:rgba(255,255,255,.29);--wash:rgba(254,255,255,.14);
+ --sunlit:rgba(255,255,255,.9);--lightshadow:#a8cdd943;
+ --refract:blur(23px) saturate(154%);--gleam:blur(18px) saturate(180%);
+ --edge:inset 0 1.1px 1px var(--rimhigh),inset 1px 0 1px var(--rimlow),inset 0 -1px 1px var(--rimlow),inset -1px -1px 2px #1a57730c;
+ --drop:0 10px 30px -10px #214c701f,0 2px 6px -3px #102c4840;
+ --float:0 8px 28px -8px #2345674a,0 1px 3px #112e4521;
+ --fill:linear-gradient(145deg,#139898,#007181 96%);--fillink:white;--fillshadow:0 5px 11px -3px #00606e48,inset 0 1px 1.3px #c0fff5ba,inset 0 -1px 1px #003b521f,inset 1px 0 1.6px #ffffff80;
+ --glazebg:rgba(253,255,255,.48);--navbg:rgba(243,251,255,.57);--lens:#ffffff99;
+ --sheetface:rgba(242,249,253,.79);--radius:29px;
+ --bodyfont:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Segoe UI","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+ font-family:var(--bodyfont);background:var(--bg);color:var(--ink);
+}
+:root[data-theme=dark]:not([data-finish=plain]){
+ --bg:#0f233a;--ink:#f2f9ff;--strong:#f5fcff;--text:#d8e7f1;--muted:#b7cad7;--faint:#819eb3;
+ --accent:#75eadf;--darkaccent:#b4f7ef;--line:#dbf1ff24;--line2:#bbdff639;
+ --paper:#1e3856a1;--mist:#bedfff12;--tint:#a9ddee14;--active:#57979555;
+ --sky:#b3d5ff;--skybg:#417dc945;--orange:#ffc6a5;--orangebg:#e778342b;--violet:#d9cbff;--violetbg:#8560da35;--gold:#ffe6a6;--goldbg:#a378313f;
+ --l0:#0e223c;--l1:#102a42;--l2:#0b3347;--l3:#102b4c;--ice:#0c5961;
+ --rose:#633e40;--water:#087376;--wave:#345baf;--glint:#769fcc;
+ --rim:#e2f3ff33;--rimlow:#dcefff15;--rimhigh:#effcff4a;
+ --glass:rgba(16,35,57,.58);--shine:rgba(218,245,255,.075);--wash:rgba(7,23,43,.15);
+ --sunlit:rgba(38,66,90,.94);--lightshadow:#06223842;
+ --refract:blur(23px) saturate(138%);--gleam:blur(19px) saturate(152%);
+ --drop:0 14px 32px -10px #0003,0 3px 8px -4px #0004;
+ --float:0 6px 24px -4px #0005,0 1px 4px #0003;
+ --fill:linear-gradient(135deg,#93f2de,#53cfcb);--fillink:#042e3a;--fillshadow:0 5px 12px -5px #23d6be45,inset 0 1px 1px #fff8,inset 0 -1px 1px #1a777843,inset 1px 1px 2px #ceffff75;
+ --glazebg:rgba(196,224,246,.085);--navbg:rgba(18,38,63,.69);--lens:#c5eafa21;
+ --sheetface:rgba(17,35,57,.83);
+}
+:root[data-finish=frost]:not([data-theme=dark]){--glass:#f7fcffe0;--paper:#ffffffe8;--navbg:#f2faffdc;--sheetface:#f6fbfff5;--glazebg:#ffffffba;--muted:#3b5468}
+:root[data-finish=frost][data-theme=dark]{--glass:#152c43e8;--paper:#263e54e6;--navbg:#12243de8;--sheetface:#152a3dfa;--glazebg:#2b475b9e}
+.air{position:fixed;inset:0;pointer-events:none;z-index:-2;overflow:hidden;contain:strict}
+.air svg{width:100%;height:100%;display:block}
+.air:after{content:"";position:absolute;inset:0;background:linear-gradient(112deg,transparent 25%,var(--lightshadow));pointer-events:none}
+:root:not([data-finish=plain]) :is(.panel,.weekrow,.goalMonths,.navitems,.setting,.cloud){
+ border:1px solid var(--rim);border-bottom-color:var(--rimlow);border-right-color:var(--rimlow);
+ background:linear-gradient(124deg,var(--shine),transparent 38%,var(--wash) 102%),var(--glass);
+ -webkit-backdrop-filter:var(--refract);backdrop-filter:var(--refract);
+ box-shadow:var(--edge),var(--drop)
+}
+:root:not([data-finish=plain]) .topbar{background:none;border:0}
+:root:not([data-finish=plain]) .brand .mark{border-radius:27%;box-shadow:var(--edge),0 4px 10px -3px #154e6566;position:relative;overflow:hidden}
+:root:not([data-finish=plain]) .brand .mark:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 1px 2px #fff9,inset 0 -1px 1px #0038463d;background:linear-gradient(145deg,#ffffff5c,transparent 53%)}
+:root:not([data-finish=plain]) .brandtitle{border-left-color:currentColor}
+:root:not([data-finish=plain]) .headerctl{gap:10px}
+:root:not([data-finish=plain]) .cloud,:root:not([data-finish=plain]) .setting{border-radius:99px;margin:0;min-height:43px;background-color:var(--glazebg);box-shadow:var(--edge),0 3px 9px #23546b18}
+:root:not([data-finish=plain]) .setting{width:43px}
+:root:not([data-finish=plain]) .cloud{padding-inline:14px;font-weight:550}
+:root:not([data-finish=plain]) .headerinner{height:89px}
+:root:not([data-finish=plain]) main.mainwrap{padding-top:12px}
+:root:not([data-finish=plain]) .navitems{
+ --pad:5px;
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative;
+ border-radius:99px;background-color:var(--navbg);box-shadow:var(--edge),var(--float);
+ -webkit-backdrop-filter:var(--gleam);backdrop-filter:var(--gleam);isolation:isolate;
+ padding:var(--pad);width:440px;touch-action:pan-y;user-select:none;-webkit-user-select:none;
+}
+:root:not([data-finish=plain]) .navitems:after{
+ content:"";position:absolute;z-index:-1;pointer-events:none;inset:var(--pad) auto var(--pad) var(--pad);
+ width:calc((100% - var(--pad) * 2) / 4);border-radius:99px;
+ background:linear-gradient(135deg,var(--shine),transparent 64%,var(--wash)),var(--lens);
+ box-shadow:inset 0 1.2px 1px var(--rimhigh), inset 1px 1px 2px var(--rimlow),inset 0 -1px 1px var(--rim),0 2px 6px #17496322,0 0 0 .5px var(--rim);
+ transform:translateX(calc(var(--slide,var(--pos)) * 100%));transition:transform .43s cubic-bezier(.19,.88,.19,1.09),background-color .18s;
+}
+:root:not([data-finish=plain]) .navitems.dragging:after{transition:none;transform:translateX(calc(var(--slide,var(--pos)) * 100%)) scale(1.075,1.15);background-color:var(--glazebg)}
+:root:not([data-finish=plain]) .navitems button{padding:8px 0;min-width:0;border-radius:99px;background:none;color:var(--text);gap:7px;transition:color .15s,transform .24s;touch-action:pan-y}
+:root:not([data-finish=plain]) .navitems button.active{color:var(--accent);background:none;font-weight:700}
+:root:not([data-finish=plain]) .navitems button.active:before{content:none}
+:root:not([data-finish=plain]) .navitems button:active{transform:scale(.94)}
+:root:not([data-finish=plain]) .navitems.dragging button.active{transform:scale(1.08)}
+:root:not([data-finish=plain]) .navitems :is(svg,span){pointer-events:none}
+:root:not([data-finish=plain]) .hero{border-radius:var(--radius);border:1px solid var(--rim);box-shadow:var(--drop);background-color:#d4f0ed}
+:root:not([data-finish=plain]) .hero:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:var(--edge),inset 0 6px 15px #ffffff13;background:linear-gradient(125deg,var(--shine),transparent 45%,#fff0 88%,#ffffff12)}
+:root:not([data-finish=plain]) .heroText{position:relative;z-index:1}
+:root:not([data-finish=plain]) .scene{opacity:.92}
+:root[data-theme=dark]:not([data-finish=plain]) .hero{background:#15374a}
+:root[data-theme=dark]:not([data-finish=plain]) .hero:before{background:linear-gradient(90deg,#103152 2%,#153751ed 25%,#072d3e12 85%)}
+:root[data-theme=dark]:not([data-finish=plain]) .scene{opacity:.89;filter:brightness(.81) saturate(.92)}
+:root:not([data-finish=plain]) .hero .schoolLink{padding:5px 11px 5px 9px;border-radius:99px;background:#ffffff57;box-shadow:inset 0 1px 1px #ffffffe0,0 1px 3px #314f6d14;-webkit-backdrop-filter:blur(13px) saturate(147%);backdrop-filter:blur(13px) saturate(147%);margin-left:-4px}
+:root[data-theme=dark]:not([data-finish=plain]) .hero .schoolLink{background:#14283957;box-shadow:inset 0 1px 1px #ffffff45,0 1px 3px #10203828}
+
+:root:not([data-finish=plain]) .btn,:root:not([data-finish=plain]) .sheetfoot .btn,:root:not([data-finish=plain]) .chip{border-radius:100px}
+:root:not([data-finish=plain]) :is(.btn.primary,.day.selected,.day.big.selected,.goalMonths button.sel,.checkfield.on>span){
+ background:var(--fill);color:var(--fillink);box-shadow:var(--fillshadow);border-color:transparent
+}
+:root:not([data-finish=plain]) .checkfield>span{width:24px;height:24px;border-radius:50%;border:1.65px solid #52768890;background:var(--glazebg);box-shadow:inset 0 1px 2px #123e5414,0 1px 1px var(--rim)}
+:root:not([data-finish=plain]) .checkfield.small>span{width:20px;height:20px}
+:root:not([data-finish=plain]) .checkfield.on>span{background:var(--fill);box-shadow:var(--fillshadow);color:var(--fillink);border-color:transparent}
+:root:not([data-finish=plain]) .checkfield svg{transition:transform .26s cubic-bezier(.24,1.63,.55,.97),opacity .16s}
+:root:not([data-finish=plain]) .taskrow{margin-inline:0;border-bottom-color:transparent}
+:root:not([data-finish=plain]) .taskrow:not(:last-child):after{content:"";position:absolute;bottom:-1px;left:43px;right:0;height:1px;background:var(--line)}
+:root:not([data-finish=plain]) .taskrow>.checkfield{margin-left:-10px}
+:root:not([data-finish=plain]) .taskrow>.more{margin-right:-7px}
+:root:not([data-finish=plain]) .taskbody{gap:6px}
+:root:not([data-finish=plain]) .tasktitle{font-weight:600;letter-spacing:-.012em}
+:root:not([data-finish=plain]) .checkfield:active>span{transform:scale(.85)}
+:root:not([data-finish=plain]) .bar{background:#2850601e;box-shadow:inset 0 1px 2px #0b324b0f,0 1px var(--rim)}
+:root[data-theme=dark]:not([data-finish=plain]) .bar{background:#b5d7ff24}
+:root:not([data-finish=plain]) .bar span{background:var(--fill)}
+:root:not([data-finish=plain]) :is(.btn.soft,.btn.outlined,.sectionhead .btn.quiet,.sheetclose,.noteicon,.returnhome,.classicon,.restIcon,.booktile,.targetcard,.choices button,.readingSum,.computedScore){
+ background:var(--glazebg);box-shadow:var(--edge),0 2px 7px #15384c0a;border-color:var(--rimlow)
+}
+:root:not([data-finish=plain]) .sheetclose{border-radius:100px}
+:root:not([data-finish=plain]) .choices button.picked{background:var(--active);border-color:var(--accent)}
+:root:not([data-finish=plain]) .restIcon{color:var(--accent)}
+:root:not([data-finish=plain]) .switchtabs{border-radius:50px;background-color:var(--line);border:0;box-shadow:inset 0 1px 3px #142e3f0e}
+:root:not([data-finish=plain]) .switchtabs button{border-radius:50px;color:var(--text)}
+:root:not([data-finish=plain]) .switchtabs button.active{color:var(--darkaccent);background:var(--sunlit);box-shadow:var(--edge),0 2px 4px #15384c18}
+:root:not([data-finish=plain]) .goalMonths button{border-radius:28px}
+:root:not([data-finish=plain]) .miniCal .day{border-radius:21px}
+:root:not([data-finish=plain]) .booktile{border-radius:22px}
+:root:not([data-finish=plain]) .noteicon{border-radius:50%}
+:root:not([data-finish=plain]) .taskmeta .chip{border-radius:30px;padding-inline:9px}
+:root:not([data-finish=plain]) :is(.miniLinks button,.subjectrefs span,.ready){border-radius:100px}
+:root:not([data-finish=plain]) .appfooter{color:var(--text)}
+:root:not([data-finish=plain]) :is(.sheet,.sheet.wide){
+ border:1px solid var(--rim);border-bottom-color:var(--rimlow);
+ border-radius:32px;
+ background:linear-gradient(123deg,var(--shine),transparent 54%),var(--sheetface);
+ -webkit-backdrop-filter:blur(36px) saturate(180%);backdrop-filter:blur(36px) saturate(180%);
+ box-shadow:var(--edge),0 24px 100px -18px #062c4852;
+}
+:root:not([data-finish=plain]) .sheet::backdrop{background:#081d373d;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+:root:not([data-finish=plain]) .sheetbody input:not([type=file],[type=checkbox]),:root:not([data-finish=plain]) .sheetbody :is(select,textarea){border-color:var(--line);border-radius:16px}
+:root:not([data-finish=plain]) .sheetfoot{background:var(--wash)}
+:root:not([data-finish=plain]) .sheethead .sheetclose{background-color:var(--glazebg);color:var(--text)}
+.finishChoice .fieldhint{margin:10px 0 0}
+:root:not([data-finish=plain]) .toast{border:1px solid #ffffff35;border-radius:55px;box-shadow:var(--float);background:#092633df;color:#fff;-webkit-backdrop-filter:var(--refract);backdrop-filter:var(--refract)}
+:root:not([data-finish=plain]) .toast button{color:#91f8e7}
+@media(hover:hover){
+ :root:not([data-finish=plain]) .navitems button:not(.active):hover{color:var(--darkaccent);background-color:var(--wash)}
+ :root:not([data-finish=plain]) :is(.btn.soft,.btn.outlined,.setting,.cloud,.day:not(.selected),.booktile):hover{background-color:var(--sunlit);color:var(--darkaccent)}
+ :root:not([data-finish=plain]) .btn.primary:hover{filter:brightness(1.07)}
+}
+@media(min-width:761px) and (max-width:1080px){
+ :root:not([data-finish=plain]) .navitems{width:365px}
+ :root:not([data-finish=plain]) .headerinner{height:80px}
+ :root:not([data-finish=plain]) .headerctl{gap:6px}
+ :root:not([data-finish=plain]) .cloud{padding-inline:9px}
+ :root:not([data-finish=plain]) .cloud,:root:not([data-finish=plain]) .setting{min-height:39px}
+ :root:not([data-finish=plain]) .setting{width:39px;height:39px}
+ :root:not([data-finish=plain]) .day.big{border-radius:15px}
+}
+@media(min-width:761px) and (max-width:880px){
+ :root:not([data-finish=plain]) .navitems{width:325px;--pad:4px}
+ :root:not([data-finish=plain]) .navitems button{gap:5px;min-height:39px}
+ :root:not([data-finish=plain]) .navitems button>svg{width:18px}
+ :root:not([data-finish=plain]) .calendarView .sectionhead .btn{padding-inline:8px}
+}
+@media(max-width:760px){
+ :root:not([data-finish=plain]){--radius:26px}
+ :root:not([data-finish=plain]) .navitems{
+  position:fixed;left:0;right:0;margin:auto;bottom:calc(12px + env(safe-area-inset-bottom) * .67);
+  width:min(calc(100% - 36px),440px);
+  --pad:5px;z-index:15;padding:var(--pad);border:1px solid var(--rim);border-bottom-color:var(--rimlow);
+  box-shadow:var(--edge),0 10px 28px -5px #15335239,0 2px 5px #29465c1c;
+ }
+ :root:not([data-finish=plain]) .navitems button{gap:3px;min-height:54px;flex-direction:column;font-size:.8125rem;line-height:1.2;padding:5px 0}
+ :root:not([data-finish=plain]) .navitems button>svg{width:23px;height:23px}
+ :root:not([data-finish=plain]) .navitems button span{font-weight:550}
+ :root:not([data-finish=plain]) .navitems button.active span{font-weight:700}
+ :root:not([data-finish=plain]) .headerinner{height:61px;padding-top:6px}
+ :root:not([data-finish=plain]) .brand{padding-left:2px}
+ :root:not([data-finish=plain]) .headerctl{gap:7px}
+ :root:not([data-finish=plain]) .cloud,:root:not([data-finish=plain]) .setting{min-height:39px;height:39px;padding-inline:11px}
+ :root:not([data-finish=plain]) .setting{width:39px;padding-inline:0}
+ :root:not([data-finish=plain]) .setting svg{width:20px}
+ :root:not([data-finish=plain]) .appfooter{padding-bottom:calc(106px + env(safe-area-inset-bottom))}
+ :root:not([data-finish=plain]) .daily.mainwrap{padding-top:10px}
+ :root:not([data-finish=plain]) .hero{min-height:clamp(144px,38vw,190px)}
+ :root:not([data-finish=plain]) .heroText{gap:6px}
+ :root:not([data-finish=plain]) .weekrow{
+  margin:-3px 0;border-radius:24px;padding:4px 1px;gap:0;
+  background-color:var(--glazebg);
+ }
+ :root:not([data-finish=plain]) .weekrow>.iconbtn{width:25px;height:52px}
+ :root:not([data-finish=plain]) .weekrow .day{height:56px;border-radius:22px;gap:2px}
+ :root:not([data-finish=plain]) .weekrow .day:not(.selected) .wlabel{color:var(--muted)}
+ :root:not([data-finish=plain]) .sectionhead .row{gap:6px}
+ :root:not([data-finish=plain]) .taskbody{padding-block:13px;gap:5px}
+ :root:not([data-finish=plain]) .taskprogress{margin:12px 0 5px}
+ :root:not([data-finish=plain]) .taskcard{padding-top:14px}
+ :root:not([data-finish=plain]) .taskrow:not(:last-child):after{left:36px}
+ :root:not([data-finish=plain]) .weekrow .day .digit{height:19px}
+ :root:not([data-finish=plain]) :is(.sheet,.sheet.wide){
+   width:calc(100vw - 16px);max-width:550px;border-radius:30px;
+   margin:auto auto 8px;max-height:93vh;max-height:93dvh;
+ }
+ :root:not([data-finish=plain]) .sheetinner{max-height:calc(93vh - 2px);max-height:calc(93dvh - 2px)}
+ :root:not([data-finish=plain]) .toast{bottom:calc(92px + env(safe-area-inset-bottom))}
+}
+@media(max-width:370px){
+ :root:not([data-finish=plain]){--radius:23px}
+ :root:not([data-finish=plain]) .navitems{width:calc(100% - 24px)}
+ :root:not([data-finish=plain]) .cloud{padding-inline:9px}
+ :root:not([data-finish=plain]) .weekrow>.iconbtn{width:21px}
+ :root:not([data-finish=plain]) .taskbody{padding-block:12px}
+ :root:not([data-finish=plain]) .sectionhead .row{gap:4px}
+ :root:not([data-finish=plain]) .headerctl{gap:5px}
+}
+@media(max-width:338px){
+ :root:not([data-finish=plain]) .sectionhead .btn{padding-inline:6px}
+ :root:not([data-finish=plain]) .hero .schoolLink{font-size:.8rem}
+ :root:not([data-finish=plain]) .navitems{--pad:4px}
+ :root:not([data-finish=plain]) .weekrow .day{height:51px}
+}
+/* Some WebKit builds advertise backdrop-filter but skip it in the top layer.
+   Soften the underlying text too, without changing the dock's fixed ancestor. */
+:root:not([data-finish=plain]) #app:has(dialog[open]) > :is(main,.appfooter,.storagewarn),
+:root:not([data-finish=plain]) #app:has(dialog[open]) :is(.brand,.headerctl,.navitems){
+ filter:blur(4px);
+}
+@media(max-width:760px){
+ :root[data-finish=glass]:not([data-theme=dark]) .navitems{--navbg:rgba(237,249,255,.84)}
+ :root[data-finish=glass][data-theme=dark] .navitems{--navbg:rgba(18,38,63,.88)}
+}
+@media(prefers-reduced-transparency:reduce),(forced-colors:active){
+ :root:not([data-finish=plain]) :is(.panel,.weekrow,.goalMonths,.navitems,.setting,.cloud,.sheet,.sheet.wide){
+  background-color:var(--sunlit);-webkit-backdrop-filter:none;backdrop-filter:none;
+ }
+ :root:not([data-finish=plain]) .air{opacity:.46}
+}
+@supports not ((-webkit-backdrop-filter:blur(2px)) or (backdrop-filter:blur(2px))){
+ :root:not([data-finish=plain]) :is(.panel,.weekrow,.goalMonths,.navitems,.sheet,.sheet.wide){background-color:var(--sunlit)}
+}
+@media(prefers-reduced-motion:reduce){
+ :root:not([data-finish=plain]) .navitems:after{transition:none!important}
+}
+
+
+/* Unchecked controls stay distinct where the background is brightest or darkest. */
+:root:not([data-finish=plain]) .checkfield:not(.on)>span{border-color:#5b8194}
+:root[data-theme=dark]:not([data-finish=plain]) .checkfield:not(.on)>span{border-color:#8baebd}
+:root:not([data-finish=plain]) .navitems button:focus-visible{outline-offset:-2px}
+:root:not([data-finish=plain]) .taskrow>.checkfield{position:relative;z-index:1}
+@media(max-width:760px){
+ :root:not([data-finish=plain]){scroll-padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+}
+
+
+/* Keep the installer link out of the study list. Only the hosted site displays it. */
+.appfooter .androidLink{display:inline-flex;min-height:44px;align-items:center;color:var(--accent);text-decoration:none;font-weight:600}
+.appfooter:has(.androidLink){flex-wrap:wrap;row-gap:0}
+@media(max-width:520px){
+ .appfooter:has(.androidLink) i:last-of-type{display:none}
+ .appfooter .androidLink{width:100%;justify-content:center}
+}
+:root[data-device=android]{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:contain}
+:root[data-device=android] .sheetbody :is(input,textarea,select){scroll-margin-block:20px}
+:root[data-device=android] :is(.navitems,.headerctl,.fitOptions,.taskbody,.hero,.weekrow,.day){user-select:none}
+:root[data-device=android] .sheetbody{overscroll-behavior:contain}
+
+
+.phoneSync{display:grid;gap:10px;min-width:0}
+.phoneSync>.btn{min-height:46px;width:100%}
+.phoneSync .helptext{margin:0 1px 3px;line-height:1.65}
+.phoneSync .textbtn{justify-self:start;min-height:38px;font-size:.89rem}
+.beforeMerge{border-block:1px solid var(--line);padding:0 1px;color:var(--text)}
+.beforeMerge[open]{padding-block-end:12px}
+.beforeMerge summary{cursor:pointer;padding:12px 0;font-size:.92rem;font-weight:600}
+.phoneSync .backupButtons .btn{min-height:44px}
+

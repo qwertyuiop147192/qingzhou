@@ -1,0 +1,11 @@
+{
+  "format": "qingzhou.study/1",
+  "savedAt": "2027-01-15T00:00:00.000Z",
+  "data": {
+    "opt:track": "cpu",
+    "opt:fitness": true,
+    "note:2027-01-15": "演示记录，阅读第一篇",
+    "fit:2027-01-15:chest": "done",
+    "fit:2027-01-15:shoulders": "plan"
+  }
+}

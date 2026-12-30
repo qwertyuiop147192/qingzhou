@@ -1,0 +1,412 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "轻舟私人站点同步 API",
+    "version": "1.3.0",
+    "description": "已登录私密站点或同一账号的安卓客户端使用。身份由独立服务端会话决定，scope 仅用于防止误传。客户端不接受外部工具提供的登录标识。"
+  },
+  "servers": [
+    {
+      "url": "/"
+    }
+  ],
+  "paths": {
+    "/api/progress": {
+      "parameters": [
+        {
+          "in": "query",
+          "name": "since",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
+          }
+        },
+        {
+          "in": "header",
+          "name": "X-Plan-Owner",
+          "description": "与当前页面 meta[name=qz] 对应的用户范围。仅用于一致性检查，不是登录凭据。",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "pullProgress",
+        "summary": "获取本账号变更",
+        "responses": {
+          "200": {
+            "description": "增量数据和本批写入回执。可能重复，按 key 和 stamp 合并。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                },
+                "example": {
+                  "cursor": 1,
+                  "more": false,
+                  "rows": [
+                    {
+                      "key": "fit:2027-01-15:chest",
+                      "value": "done",
+                      "stamp": "1780000000000_sample01"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "字段或游标有误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "需要登录",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "当前账号与范围不匹配",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "未绑定数据库",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "syncProgress",
+        "summary": "写入最多 40 项并获取增量",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Batch"
+              },
+              "example": {
+                "entries": [
+                  {
+                    "key": "fit:2027-01-15:chest",
+                    "value": "done",
+                    "stamp": "1780000000000_sample01"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "增量数据和本批写入回执。可能重复，按 key 和 stamp 合并。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                },
+                "example": {
+                  "cursor": 1,
+                  "more": false,
+                  "rows": [
+                    {
+                      "key": "fit:2027-01-15:chest",
+                      "value": "done",
+                      "stamp": "1780000000000_sample01"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "字段或游标有误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "需要登录",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "当前账号与范围不匹配",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "未绑定数据库",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "请求过大",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "请求类型或来源有误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/app-session": {
+      "get": {
+        "operationId": "getAppSession",
+        "summary": "同步前检查当前账号范围",
+        "description": "按默认形式获取 JSON。view=1 是仅供登录界面的 HTML。由站点宿主认证，可能先跳转至登录页。",
+        "parameters": [
+          {
+            "name": "view",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "当前账号范围，或登录状态页面",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "scope"
+                  ],
+                  "properties": {
+                    "scope": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{32}$"
+                    }
+                  }
+                }
+              },
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "需要登录"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Entry": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "pattern": "^(opt|done|task|skip|mood|goal|hit|book|note|mark|link|extra|review|memo|fit):[A-Za-z0-9:_-]{1,95}$"
+          },
+          "stamp": {
+            "type": "string",
+            "pattern": "^[0-9]{13}_[a-z0-9]{6,20}$"
+          },
+          "value": {
+            "type": [
+              "boolean",
+              "string",
+              "number",
+              "object",
+              "null"
+            ],
+            "description": "具体类型按 backup.schema.json 的 data 键匹配。null 是同步删除标记。"
+          }
+        },
+        "required": [
+          "key",
+          "stamp",
+          "value"
+        ]
+      },
+      "Result": {
+        "type": "object",
+        "properties": {
+          "cursor": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "more": {
+            "type": "boolean"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Entry"
+            }
+          }
+        },
+        "required": [
+          "cursor",
+          "more",
+          "rows"
+        ]
+      },
+      "Batch": {
+        "type": "object",
+        "properties": {
+          "entries": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 40,
+            "items": {
+              "$ref": "#/components/schemas/Entry"
+            }
+          }
+        },
+        "required": [
+          "entries"
+        ]
+      }
+    }
+  }
+}

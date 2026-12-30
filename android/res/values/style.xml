@@ -1,0 +1,19 @@
+<resources>
+    <string name="title">轻舟考研</string>
+    <color name="ocean">#0B7067</color>
+    <color name="paper">#E1F1F7</color>
+    <bool name="light">true</bool>
+    <style name="Qingzhou" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:isLightTheme">@bool/light</item>
+        <item name="android:colorAccent">#007D82</item>
+        <item name="android:windowBackground">@color/paper</item>
+        <item name="android:navigationBarColor">@color/paper</item>
+        <item name="android:statusBarColor">@color/paper</item>
+        <item name="android:windowLightStatusBar">@bool/light</item>
+        <item name="android:windowLightNavigationBar">@bool/light</item>
+        <item name="android:forceDarkAllowed">false</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowSplashScreenBackground">@color/paper</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
+    </style>
+</resources>

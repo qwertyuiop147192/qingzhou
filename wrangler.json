@@ -1,0 +1,20 @@
+{
+  "name": "qingzhou-private-preview",
+  "main": "independent.ts",
+  "compatibility_date": "2025-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./assets"
+  },
+  "vars": {
+    "ORIGIN": "https://sync.example.invalid"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "qingzhou-preview",
+      "database_id": "00000000-0000-4000-8000-000000000000"
+    }
+  ]
+}

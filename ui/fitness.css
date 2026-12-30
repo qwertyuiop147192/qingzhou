@@ -1,0 +1,33 @@
+.fitCard{display:flex;align-items:center;gap:14px;width:100%;padding:16px 23px;text-align:left}
+.fitIcon{width:41px;height:41px;display:grid;place-items:center;flex-shrink:0;border-radius:50%;color:var(--accent);background:var(--glazebg,var(--active));box-shadow:var(--edge,none)}
+.fitText{flex:1;min-width:0;line-height:1.5}.fitText strong{font-size:1rem}.fitText small{margin-left:10px;font-size:.82rem}
+.fitText>span{display:block;margin-top:3px;color:var(--muted);font-size:.88rem;overflow-wrap:anywhere}
+.fitCard>svg{color:var(--muted)}.fitDone{display:flex;align-items:center;gap:4px;font-size:.85rem;color:var(--accent);font-weight:650}
+.fitHead{min-height:38px}.fitDate{display:flex;align-items:center;gap:8px;color:var(--ink);font-weight:660;position:relative;cursor:pointer;min-height:40px}
+.fitDate input[type=date]{opacity:0;position:absolute;inset:0;cursor:pointer;min-height:0!important;padding:0!important;height:100%}
+.fitDate:focus-within{outline:2px solid var(--accent);border-radius:10px}
+.fitWeek{display:grid;grid-template-columns:26px repeat(7,minmax(0,1fr)) 26px;align-items:center;gap:1px;margin:9px -6px 19px}
+.fitWeek .iconbtn{width:26px;height:52px}.fitWeek button:not(.iconbtn){min-height:58px;display:grid;justify-items:center;align-content:center;gap:2px;border-radius:20px}
+.fitWeek button span{font-size:.78rem;color:var(--muted)}.fitWeek button b{font-size:.96rem}
+.fitWeek button i{height:5px;width:5px;border-radius:50%}.fitWeek i.did{background:var(--accent)}.fitWeek i.pending{border:1px solid var(--accent)}
+.fitWeek .picked,.fitOptions button.done{background:var(--fill,var(--accent));color:var(--fillink,var(--bright));box-shadow:var(--fillshadow,none)}
+.fitWeek button.picked :is(b,span){color:inherit}.fitWeek .picked i.did{background:currentColor}.fitWeek .picked i.pending{border-color:currentColor}
+.fitIntro{margin:0 0 9px}.fitRows{display:grid}.fitPart{display:grid;grid-template-columns:minmax(64px,1fr) minmax(0,4fr);gap:6px;align-items:center;padding-block:9px}
+.fitPart+.fitPart{border-top:1px solid var(--line)}.fitLabel{display:flex;gap:5px;align-items:center}.fitLabel small{font-size:.76rem}
+.fitOptions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:3px;border-radius:40px;background:var(--line);box-shadow:inset 0 1px 3px #122e4211}
+.fitOptions button{display:flex;align-items:center;justify-content:center;gap:3px;min-height:40px;border-radius:30px;text-align:center;font-size:.89rem;white-space:nowrap}
+.fitOptions .chosen{background:var(--sunlit,var(--paper));color:var(--accent);box-shadow:0 2px 6px #152e471b;font-weight:650}
+.fitOptions .empty{color:var(--text)}
+.fitTotals{background:var(--glazebg,var(--mist));padding:14px;border-radius:19px;box-shadow:var(--edge,none);margin:10px 0}
+.fitTotals strong{display:flex;align-items:center;gap:7px;color:var(--accent);font-size:.94rem}
+.fitTotals>div:last-child{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;font-size:.85rem;margin-top:8px;color:var(--muted)}
+.fitClose{min-height:46px;width:100%;font-size:1rem;margin-top:5px}
+.formgrid .fitToggle{flex-direction:row;justify-content:space-between;align-items:center;gap:18px;cursor:pointer}
+.fitToggle small{display:block;margin-top:6px;color:var(--muted);font-size:.87rem;line-height:1.62;font-weight:400}
+.fitToggle input[type=checkbox]{appearance:none;-webkit-appearance:none;flex-shrink:0;width:51px;height:31px;border-radius:32px;margin:0;padding:3px;background:#8495a68a;position:relative;cursor:pointer;transition:background-color .2s}
+.fitToggle input[type=checkbox]:checked{background:#0e917e}
+.fitToggle input[type=checkbox]:before{content:"";display:block;width:25px;height:25px;background:#fff;border-radius:50%;box-shadow:0 1px 3px #0a2f4344;transition:transform .22s}
+.fitToggle input[type=checkbox]:checked:before{transform:translateX(20px)}
+@media(max-width:760px){.fitCard{padding:15px 16px;gap:11px}.fitIcon{width:37px;height:37px}.fitText small{margin-left:8px}}
+@media(max-width:360px){.fitCard{gap:7px}.fitWeek{grid-template-columns:20px repeat(7,minmax(0,1fr)) 20px}.fitWeek .iconbtn{width:20px}.fitPart{grid-template-columns:42px 1fr}.fitLabel{flex-direction:column;align-items:start;gap:0}.fitOptions button{font-size:.83rem}.fitText small{font-size:.76rem}.fitText>span{font-size:.82rem}}
+
