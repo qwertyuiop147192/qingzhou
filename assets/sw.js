@@ -1,4 +1,4 @@
-const version='qingzhou-v-27c1830e1dbe';
+const version='qingzhou-v-2e99745f91ab';
 const assets=['/manifest.webmanifest','/mark-192.png','/mark-180.png','/mark-512.png','/favicon.svg'];
 async function keepPage(r){
   if(r.ok&&!r.redirected&&r.headers.get('X-QZ-Shell')==='yes'){

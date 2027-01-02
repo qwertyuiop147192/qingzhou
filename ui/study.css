@@ -1,0 +1,32 @@
+.assistant .aTabs{grid-template-columns:repeat(5,minmax(0,1fr));border:none;background:transparent;padding:0}
+.assistant .aTabs button{font-size:14px;font-weight:500;color:var(--muted)}
+.assistant .aTabs button[aria-pressed=true]{background:#147472;color:white;box-shadow:0 4px 14px #10726b25}
+.assistant .aTabs svg{display:none}
+.assistant .chatTools{border:0;background:none;padding:0;box-shadow:none}
+.assistant .chatTools summary{font-size:13px;color:var(--muted);padding:7px 2px}
+:root[data-finish] .chatPage .assistant .aReply{width:100%;background:transparent;border:none;box-shadow:none;max-width:100%;padding:10px 3px;font-size:16px;white-space:normal;display:block}
+.chatPage button.copyText{float:none;color:var(--muted);padding:6px 0;font-size:13px;min-height:36px}
+.md,.practice{overflow-wrap:anywhere;line-height:1.72}
+.assistant .md p,.md ul,.md ol,.md h1,.md h2,.md h3{margin:.5em 0}
+.md ol,.md ul{padding-left:1.45em;list-style:revert}
+.md li{display:list-item;margin:.35em 0}
+.md h1,.md h2,.md h3{font-size:1.12em}
+.md table,.md pre{display:block;max-width:100%;overflow:auto;background:#7ea5ac16;border-radius:12px;padding:10px}
+.md td,.md th{padding:4px;border:1px solid var(--line)}
+.practice{width:100%;display:grid;gap:12px;grid-template-columns:minmax(0,1fr);margin:16px auto 0;max-width:640px}
+.practice .paper,.practice .consent,.practice .upload{padding:18px;border:1px solid var(--line);background:var(--glass, #f8ffffb5);border-radius:22px;display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.practice .upload{position:relative;text-align:center;padding:32px 6px;border:1px dashed #499795;color:#126f70;font-weight:600;cursor:pointer}
+.practice input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.practice button,.practice textarea,.practice select{width:100%;min-width:0;padding:12px 14px;border-radius:15px;border:1px solid var(--line);background:var(--mist);color:var(--text);font:inherit;text-align:left}
+.practice button:disabled{opacity:.65}
+.practice button[aria-pressed=true]{border-color:#128580;background:#30baa125;opacity:1}
+.practice button.go{background:#106e71;color:white;text-align:center}
+.practice h3{font-size:18px;line-height:1.55;margin:4px 0}
+.practice textarea{min-height:108px;font-size:16px}
+.practice progress{width:100%;height:7px;accent-color:#108784}
+.practice .moves{display:flex;gap:12px}
+.practice small,.practice summary{color:var(--muted);font-size:13px}
+.practice details{white-space:pre-wrap}
+.practice blockquote,.md blockquote{margin:0;padding:6px 14px;border-left:3px solid #348c85;max-height:28vh;overflow:auto;white-space:pre-wrap}
+@media(min-width:600px){.assistant .aTabs svg{display:block}}
+

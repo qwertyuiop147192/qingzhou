@@ -34,7 +34,7 @@ export function Adaptive(){
  <button className="adTop" onClick={()=>{show(!open);set(active);ask(null)}} aria-expanded={open}><b>{active==='原计划'?'两周诊断与周计划':active+'档 · '+weekLabel(a)}</b><span>{open?'收起':active==='原计划'?'查看方案 ›':'记录 ›'}</span></button>
  {active!=='原计划'&&<><progress value={Math.min(1,a.rate||0)} max="1"/><div>{measured?a.actual+' h':'已填 '+a.actual+' h'} / {a.goal} h · {a.rate===null?a.goal?'待补齐四科':'休整':Math.round(a.rate*100)+'%'}</div></>}
  {open&&<>
- <p>2028 研考公共示例 · 当前支持中药专业模板，请自行选择院校、设定目标分并根据当届官方简章核对。</p>
+ <p>2028 入学 · 暂按中国药科大学中药 105600。初试 350–360 分为训练目标。2024–25 拟录取样本、2026 复试规则仅供参考，以新简章为准。</p>
  <div className="adGrid">{['原计划',...Object.keys(tiers)].map(t=><button key={t} aria-pressed={draft===t} onClick={()=>{set(t);ask(null)}}>{t}</button>)}</div>
  {draft!=='原计划'&&<p>{phases.map((p,j)=>p+' '+tiers[draft][j]).join(' · ')} 小时/完整周。短周按学习日折算。期末和考前不预留复试。</p>}
  {draft!==active&&<button className="adAction" onClick={()=>change(mode,draft==='原计划'?null:draft,active+' → '+draft+'。切换周预算与诊断清单，保留原任务、打卡和周记录。')}>查看切换差异</button>}

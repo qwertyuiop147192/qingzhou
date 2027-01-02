@@ -14,7 +14,7 @@ export function Bar({v,max,small=false}){return <div className={'bar '+(small?'s
 export function CheckBox({on,label,onClick,small=false}){
   return <button type="button" role="checkbox" aria-checked={!!on} aria-label={label} className={'checkfield '+(on?'on':'')+(small?' small':'')} onClick={onClick}><span><Check size={small?14:17} strokeWidth={3.1}/></span></button>
 }
-export function Sheet({title,children,close,wide=false,foot=null}){
+export function Sheet({title,tools,children,close,wide=false,foot=null}){
   const ref=useRef();
   useEffect(()=>{
     const dlg=ref.current;const prev=document.body.style.overflow;
@@ -23,8 +23,8 @@ export function Sheet({title,children,close,wide=false,foot=null}){
     dlg.querySelector('.sheetclose')?.focus({preventScroll:true});
     return ()=>{document.body.style.overflow=prev;if(dlg.open&&dlg.close)dlg.close()};
   },[]);
-  return <dialog className={'sheet '+(title==='学习助理'?'chatPage ':'')+(wide?'wide':'')} ref={ref} aria-labelledby="sheetTitle" onCancel={e=>{e.preventDefault();close()}} onClick={e=>{if(e.target===ref.current)close()}}>
-    <div className="sheetinner"><header className="between sheethead"><h2 id="sheetTitle">{title}</h2><IconBtn label="关闭" icon={X} className="sheetclose" onClick={close}/></header>
+  return <dialog className={'sheet '+(title==='个人助理'?'chatPage ':'')+(wide?'wide':'')} ref={ref} aria-labelledby="sheetTitle" onCancel={e=>{e.preventDefault();close()}} onClick={e=>{if(e.target===ref.current)close()}}>
+    <div className="sheetinner"><header className="between sheethead"><h2 id="sheetTitle">{title}</h2>{tools}<IconBtn label="关闭" icon={X} className="sheetclose" onClick={close}/></header>
     <div className="sheetbody">{children}</div>{foot&&<footer className="sheetfoot">{foot}</footer>}</div>
   </dialog>
 }

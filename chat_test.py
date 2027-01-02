@@ -26,6 +26,7 @@ with sync_playwright() as p:
  window.postMessage('qingzhou.android/1','*',[ch.port2])
  }""")
  t.click('.askboat')
+ t.get_by_label('助理设置').click()
  t.click('.chatTools summary')
  t.fill('input[aria-label="公开关键词"]','tidal dynamics')
  t.get_by_text('仅向 Crossref 发送关键词').click()
@@ -33,7 +34,7 @@ with sync_playwright() as p:
  print('PASS retrieval UI')
  t.locator('.chatTools [role=switch]').first.click()
  t.locator('.chatTools [role=switch]').nth(1).click()
- t.click('.chatTools summary')
+ t.get_by_text('对话',exact=True).click()
  def ask(q,r,approve=False):
   t.evaluate('x=>window.reply=x',r)
   t.fill('.aComposer textarea',q)
@@ -51,7 +52,7 @@ with sync_playwright() as p:
   pos=t.locator('.aComposer textarea').bounding_box()
   print(w,h,pos)
   assert pos['y']+pos['height']<=h
-  t.screenshot(path='../chat-'+str(h)+'.png')
+  t.screenshot(path='../../outputs/Qingzhou-1.5.0-preview/chat-'+str(h)+'.png')
  ask('查一下当天安排',json.dumps(dict(kind='list',date='2027-01-15',days=1)))
  assert '剩余' in t.locator('.aReply').last.inner_text()
  ask('当天轻量',json.dumps(dict(kind='mode',date='2027-01-15',mode='light')))

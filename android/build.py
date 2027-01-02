@@ -23,7 +23,7 @@ def bundle(html):
     text=html.read_text(encoding='utf8')
     if '<meta name="qz" content="file">' not in text or 'qingzhou.android/1' not in text:
         die('Expected a current offline page. Run npm run build:ui in the project root.')
-    csp="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"
+    csp="default-src 'none'; script-src 'unsafe-inline'; worker-src blob:; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"
     native='<meta name="qingzhou-app" content="android"><meta http-equiv="Content-Security-Policy" content="'+csp+'">'
     return text.replace('<meta charset="utf-8">','<meta charset="utf-8">'+native,1).encode('utf8')
 

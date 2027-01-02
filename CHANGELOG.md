@@ -1,3 +1,10 @@
+# 1.6.0 RC2
+
+- WebGL2 meadow with a static fallback and reduced-motion support.
+- Stabilized plan settings and responsive layout.
+- Study material import, offline reading and practice card workflows.
+- Public demo retains neutral, opt-in templates and example sync configuration.
+
 # Changelog
 
 ## 1.3.0 RC1 public snapshot

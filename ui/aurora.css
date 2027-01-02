@@ -1,0 +1,145 @@
+.puff,.eyes{transform-box:fill-box;transform-origin:center}
+html body dialog.sheet.chatPage[open]{background:radial-gradient(ellipse at 78% 4%,#93cfce,transparent 49%),radial-gradient(ellipse at 10% 98%,#a0bcd8,transparent 55%),linear-gradient(135deg,#b8e6e6,#d8ddfa 52%,#9fdbca)!important;box-shadow:0 25px 100px #193c5f42;border:0}
+html body .chatPage .sheetinner{background:radial-gradient(ellipse at 10% 25%,#ffffffae,transparent 55%),linear-gradient(165deg,#f2faff22,#fcfbff66 62%,#fff5)!important;box-shadow:inset 1px 1px 3px white,inset -1px -1px 4px #60999855,inset 0 0 30px #d8ffff60!important}
+.chatPage .sheetinner .sheethead,.chatPage .sheetinner .sheetfoot{border:none;background:transparent;box-shadow:none}
+.chatPage .sheetinner .sheethead{gap:6px;padding:10px 14px}
+.chatPage .sheethead h2{font-size:17px;white-space:nowrap}
+.cloudTools,.cloudMenu button,.chatPage .clip{display:flex;align-items:center}
+.cloudTools{margin-left:auto;gap:2px}
+.cloudTools button,.cloudMenu button{display:flex;align-items:center;gap:6px;justify-content:center;height:44px;min-width:42px;padding:0 8px;font-size:14px;color:var(--strong)}
+.cloudMenu{display:grid;gap:8px}
+.cloudMenu button{justify-content:flex-start;gap:14px;padding:0 16px;height:56px}
+.cloudMenu button svg:last-child{margin-left:auto}
+.chatPage .welcome{padding:clamp(18px,14vh,160px) 0 0}
+.chatPage .welcome p{font-size:14px;margin-top:10px}
+.cloudling{width:156px;display:inline-block;line-height:0;filter:drop-shadow(2px 9px 12px #52569828);border-radius:50%}
+.cloudTools .cloudling.mini{width:52px;padding:0;margin-right:4px}
+.cloudling svg{width:100%;overflow:visible;animation:qzCloudArrival .65s ease-out}
+.puff{animation:breath 4s ease-in-out 1}
+.eyes{animation:blink 4s ease-in-out 1}
+.touched .puff{animation:greet .72s ease}
+.touched .eyes{transform:scaleY(.25)}
+.thinking .thought{animation:floatdot .7s infinite alternate}
+@keyframes qzCloudArrival{0%{transform:scale(.7)}55%{transform:scale(1.1)}}
+@keyframes greet{30%{transform:translateY(-10px) rotate(10deg)}64%{transform:rotate(-8deg)}}
+@keyframes breath{50%{transform:translateY(-5px)}}
+@keyframes blink{47%,54%{transform:none}50%{transform:scaleY(.08)}}
+@keyframes floatdot{to{transform:translateY(-5px)}}
+:root .chatPage .sheetinner :is(.aComposer,.cloudMenu button,.aMine,.sheetclose,.paper,.upload,.chatTools){border:1px solid #ffffffbf;background:linear-gradient(135deg,#ffffff8c,#f7ffff45);box-shadow:inset 1px 1px 1px #ffffffe6,inset -1px -2px 4px #72a6b329,0 8px 24px #36647212;border-radius:23px;backdrop-filter:blur(15px) saturate(130%);color:var(--strong)}
+:root .chatPage .sheetinner .aMine{background:linear-gradient(145deg,#efffffc7,#b3e4e3b0);border-radius:23px 23px 5px 23px}
+.chatPage .aComposer{gap:4px;padding:7px 8px}
+.chatPage .clip{position:relative;justify-content:center;min-width:42px;min-height:44px;overflow:hidden;border-radius:50%;cursor:pointer}
+.chatPage .clip input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}
+.chatPage .clip:focus-within{outline:2px solid var(--accent);outline-offset:-3px}
+.chatPage .aComposer textarea{padding:2px 4px}
+.chatPage .sheetinner .sheetfoot{padding:8px 12px max(14px,env(safe-area-inset-bottom))}
+.chatPage .assistant{max-width:680px;margin:auto}
+:root[data-theme=dark] body dialog.sheet.chatPage[open]{background:#142939!important}
+:root[data-theme=dark] body .chatPage .sheetinner{background:linear-gradient(135deg,#172939,#223445,#1b4143)!important}
+:root[data-theme=dark] .chatPage .sheetinner :is(.aComposer,.cloudMenu button,.aMine,.sheetclose,.paper,.upload,.chatTools){background:#26444fcc;border-color:#a3daec38;box-shadow:inset 0 1px 2px #def3ff30}
+@media(min-width:740px) and (min-height:580px){html body dialog.sheet.chatPage[open]{border-radius:36px!important;width:94%!important;height:calc(var(--chatH,100dvh) - 40px)!important;top:calc(var(--chatY,0px) + 20px)!important}.chatPage .sheetinner{border-radius:inherit}.chatPage .aFoot{max-width:690px;margin:auto}}
+.chatPage .welcome .cloudling{position:relative;isolation:isolate}
+.welcome .cloudling:before{content:"";position:absolute;inset:-16px -8px -8px;z-index:-1;border-radius:47% 53% 50% 55%;background:radial-gradient(ellipse at 35% 25%,#fff9,transparent 70%),linear-gradient(155deg,#dbfbff52,#ad9cf222);box-shadow:inset 1px 2px 3px #fff9,inset -2px -2px 6px #91a0ce4a,0 12px 34px #636ba925}
+.chatPage .welcome h2{margin-top:32px}
+.chatPage .assistant .chatTools summary{padding:14px 18px;color:var(--strong)}
+.chatPage .assistant .chatTools[open]{padding:8px 14px}
+@media(max-height:540px){.chatPage .welcome{padding:0}.cloudling:not(.mini){width:80px}.chatPage .sheetinner .sheethead{padding-block:2px}}
+@media(max-width:355px){.cloudTools button{padding:0 4px}.cloudTools .cloudling.mini{width:42px;margin-right:0}.chatPage .sheetinner .sheethead{padding-inline:8px}.chatPage .sheethead h2{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.cloudling *{animation:none!important;transition:none!important}.motion{display:none!important}}
+
+
+/* 1.5 settings: a single stationary surface. Only the form is scrollable. */
+:root body dialog.sheet.qzPlan[open] {
+  position:fixed; box-sizing:border-box; padding:0;
+  inset:0 0 auto 0; margin:0 auto; min-height:0;
+  width:min(520px,calc(100% - 28px));max-width:none;
+  height:min(900px,calc(var(--qv,100dvh) - 24px));max-height:none;
+  top:calc(var(--qoffset,0px) + max(12px,(var(--qv,100dvh) - 900px)/2));
+  overflow:hidden;overflow-anchor:none;
+  animation:none;transition:none;transform:none;
+  backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+:root:not([data-finish=plain]) body dialog.sheet.qzPlan[open] {
+  background:linear-gradient(154deg,#fffffffa,#f3faf9f5 60%,#f8f9fefe);
+  border:1px solid #fff9;box-shadow:0 14px 54px #0c302f28,inset 0 1px #fff;
+}
+:root[data-theme=dark]:not([data-finish=plain]) body dialog.sheet.qzPlan[open] {
+  background:linear-gradient(135deg,#203e3bfc,#182d2dfc);
+  border-color:#bff7f22d;box-shadow:0 15px 44px #0004,inset 0 1px #efffff18;
+}
+:root body dialog.sheet.qzPlan[open]::backdrop{
+  background:rgba(15,43,42,.34);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+  animation:none;transition:none;
+}
+:root[data-finish=plain] body dialog.sheet.qzPlan[open]::backdrop {
+  backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+:root body #app:has(dialog.qzPlan[open]) > :is(main,.appfooter,.storagewarn),
+:root body #app:has(dialog.qzPlan[open]) :is(.brand,.headerctl,.navitems) {filter:none;transition:none}
+:root body dialog.sheet.qzPlan[open] .sheetinner {
+  display:grid;grid-template-rows:auto minmax(0,1fr) auto;
+  min-height:0;height:100%;max-height:none;overflow:hidden;
+}
+:root body dialog.sheet.qzPlan[open] .sheetbody {
+  min-width:0;min-height:0;overflow-y:auto;overscroll-behavior:contain;overflow-anchor:none;
+  scroll-behavior:auto;scrollbar-gutter:stable;scroll-padding-block:12px;
+}
+:root body .sheet.qzPlan :is(.sheethead,.sheetfoot) {min-width:0;position:static;z-index:1}
+:root body .sheet.qzPlan .sheetbody :is(label,input,textarea,select,fieldset,.formgrid) {min-width:0;max-width:100%}
+:root body .sheet.qzPlan .sheetbody :is(input,textarea,select) {font-size:max(16px,1rem);scroll-margin-block:10px}
+/* A continuously clamped inset avoids a second snap as the visual
+   viewport crosses a CSS breakpoint while the keyboard slides in. */
+:root body dialog.sheet.qzPlan[open] {
+  --qpad:clamp(5px,calc((var(--qv,100dvh) - 347px)*.095),22px);
+  --qht:17px;--qhb:14px;--qft:16px;--qfb:20px;
+}
+:root body dialog.sheet.qzPlan[open] .sheethead{
+  padding-block:min(var(--qht),var(--qpad)) min(var(--qhb),var(--qpad));
+}
+:root body dialog.sheet.qzPlan[open] .sheetfoot{
+  padding-top:min(var(--qft),var(--qpad));
+  padding-bottom:calc(min(var(--qfb),var(--qpad)) + env(safe-area-inset-bottom,0px));
+}
+@media(max-width:760px) {
+  :root body dialog.sheet.qzPlan[open] {
+    --qht:12px;--qhb:10px;--qft:12px;--qfb:14px;
+    --qinset:max(env(safe-area-inset-top,0px),clamp(4px,calc((var(--qv,100dvh) - 330px)*.45),44px));
+    width:calc(100% - 16px);height:calc(var(--qv,100dvh) - 8px - var(--qinset));
+    top:calc(var(--qoffset,0px) + var(--qinset));
+    border-radius:24px;
+  }
+}
+
+/* Shallow screens. Keep the same form button and focus order, use a single
+   row for all actions, and leave the form region independently scrollable. */
+:root body dialog.sheet.qzPlan[open][data-compact]{
+  --qcap:max(4px,env(safe-area-inset-top,0px));
+  top:calc(var(--qoffset,0px) + var(--qcap));
+  height:calc(var(--qv,100dvh) - var(--qcap) - max(4px,env(safe-area-inset-bottom,0px)));
+  border-radius:19px;
+}
+:root body dialog.sheet.qzPlan[open][data-compact] .sheetinner{
+  grid-template: auto minmax(0,1fr) / minmax(0,1fr) auto 58px;
+}
+:root body dialog.sheet.qzPlan[open][data-compact] .sheethead{
+  grid-area:1 / 1 / 2 / -1; padding:3px 9px 3px 16px;
+  gap:4px;align-items:center;
+}
+:root body dialog.sheet.qzPlan[open][data-compact] .sheethead h2{
+  font-size:17px;line-height:1.2;white-space:nowrap;min-width:0;
+  margin-inline-end:100px;text-overflow:ellipsis;overflow:hidden;
+}
+:root body dialog.sheet.qzPlan[open][data-compact] .sheethead .sheetclose{
+  width:44px;height:44px;flex:none;
+}
+:root body dialog.sheet.qzPlan[open][data-compact] .sheetfoot{
+  grid-area:1 / 2;z-index:2;align-self:center;padding:0;
+  background:transparent;border:none;box-shadow:none;
+}
+:root body dialog.sheet.qzPlan[open][data-compact] .sheetfoot .btn{
+  min-height:44px;font-size:15px;line-height:1.2;white-space:nowrap;
+  padding:5px 15px;min-width:90px;
+}
+:root body dialog.sheet.qzPlan[open][data-compact] .sheetbody {
+  grid-area:2 / 1 / 3 / -1; padding-block:11px 16px;
+}

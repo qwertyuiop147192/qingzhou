@@ -1,10 +1,9 @@
 from playwright.sync_api import sync_playwright
 from pathlib import Path
-import os
 from tempfile import TemporaryDirectory
 with TemporaryDirectory() as d,sync_playwright() as pw:
  for step in range(2):
-  b=pw.chromium.launch_persistent_context(d,channel=os.environ.get("QZ_TEST_BROWSER_CHANNEL","msedge"),headless=True,viewport=dict(width=390,height=844))
+  b=pw.chromium.launch_persistent_context(d,headless=True,viewport=dict(width=390,height=844))
   try:
    p=b.new_page()
    p.set_default_timeout(10000)

@@ -2,8 +2,8 @@ import {shell} from './lib/site-shell'
 import {sync} from './progress'
 const hex=(a:ArrayBuffer)=>Array.from(new Uint8Array(a),b=>b.toString(16).padStart(2,'0')).join('')
 const digest=async(s:string)=>hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))
-const style='<meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><style>body{margin:12vh auto;padding:20px;max-width:380px;font:17px/1.7 system-ui;color:#14344a;background:#eef7fa}input,button{display:block;margin:15px 0;padding:14px;border:1px solid #bcd;border-radius:12px;font:inherit;width:100%;box-sizing:border-box}button{background:#086c77;color:white}</style>'
-const html=(s:string,app=false)=>new Response(app?s:style+s,{headers:{'Content-Type':'text/html;charset=utf-8','Cache-Control':'private,no-store','Referrer-Policy':'same-origin','Content-Security-Policy':"default-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:",...(app?{'X-QZ-Shell':'yes'}:{})}})
+const style='<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><style>body{margin:12vh auto;padding:20px;max-width:380px;font:17px/1.7 system-ui;color:#14344a;background:#eef7fa}input,button{display:block;margin:15px 0;padding:14px;border:1px solid #bcd;border-radius:12px;font:inherit;width:100%;box-sizing:border-box}button{background:#086c77;color:white}html{min-height:100%;background:radial-gradient(at 8% 0%,#c4eae5,transparent 54%),linear-gradient(135deg,#eef8fc,#dadff6)}body{margin:clamp(32px,20vh,190px) auto;padding:clamp(22px,6vw,42px);max-width:416px;width:calc(100% - 32px);box-sizing:border-box;background:#ffffffb8;border:1px solid #fffe;border-radius:30px;box-shadow:0 26px 80px #27496918;backdrop-filter:blur(20px);font-size:14px;color:#456075;overflow-wrap:anywhere}h1{font-size:26px;color:#13384c;margin:0 0 22px}input,button{font-size:16px;border-radius:16px}button{background:linear-gradient(110deg,#087973,#206294);border:none;font-weight:600;cursor:pointer}input:focus{outline:3px solid #309c9970}</style>'
+const html=(s:string,app=false)=>new Response(app?s:style+s,{headers:{'Content-Type':'text/html;charset=utf-8','Cache-Control':'private,no-store','Referrer-Policy':'same-origin','Content-Security-Policy':"default-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'; worker-src blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:",...(app?{'X-QZ-Shell':'yes'}:{})}})
 export default {async fetch(r:Request,e:any){
  const u=new URL(r.url),p=u.pathname,h=r.headers,post=r.method==='POST',db=e.DB,now=Date.now()
  const fail=(status:number)=>Response.json({status},{status,headers:{'Cache-Control':'no-store'}})
@@ -31,7 +31,7 @@ export default {async fetch(r:Request,e:any){
   return redirect(u.searchParams.has('app')?'/api/app-session?view=1':'/',token)
  }
  if(!owner){
-  if(p==='/'||mobile||p==='/account')return html('<title>轻舟登录</title><h1>轻舟 · 私有同步</h1><form method=post action="/login'+(mobile?'?app=1':'')+'">输入管理员分配的个人登录密钥<input name=key type=password required pattern="[a-f0-9]{64}" autocomplete=current-password><button>登录轻舟</button></form>仅在自己的设备登录。本机保留离线记录。')
+  if(p==='/'||mobile||p==='/account')return html('<title>轻舟登录</title><h1>轻舟 · 私有同步</h1><form method=post action="/login'+(mobile?'?app=1':'')+'">输入管理员分配的个人登录密钥<input aria-label="个人登录密钥" placeholder="粘贴登录密钥" name=key type=password required pattern="[a-f0-9]{64}" autocomplete=current-password><button>登录轻舟</button></form>仅在自己的设备登录。本机保留离线记录。')
   return fail(401)
  }
  if(post&&p==='/revoke'&&h.get('X-QZ-Client')==='android'){

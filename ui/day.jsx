@@ -1,6 +1,7 @@
 import React,{useState} from 'react';
 import {CalendarDays,SlidersHorizontal,ChevronDown,ChevronRight,ChevronLeft,Clock3,Coffee,Leaf,Sun,Sunset,CloudSun,CalendarRange,CalendarClock,ClipboardCheck,Plus,NotebookPen,Notebook,SquareCheckBig,RotateCcw,Settings2,PenLine,Flag,Route,CalendarHeart,CalendarCheck2,ExternalLink,BookOpen,CheckCircle2,PlayCircle,Target,ListChecks,MapPin,Focus,Moon,PanelTop,GraduationCap,ArchiveRestore} from 'lucide-react';
 import {useApp,Btn,IconBtn,Bar,Week,TaskLine,GoalLine,MiniCalendar,TitleRow,Message,Ext} from './common.jsx';
+import {Garden} from './Garden.jsx';
 import {Adaptive} from './Adaptive.jsx';
 import {TravelCard} from './Travel.jsx';
 import {FitnessCard} from './Fitness.jsx';
@@ -14,7 +15,7 @@ function Hero(){
  const head=d===today?'今天':d===start&&today<start?'首日预览':d>today?'计划预览':'回顾';
  const info=dy.holiday||dy.campusBreak||dayTypeNames[dy.kind];
  const marker=off||dy.kind==='exam'||dy.kind==='before'||dy.kind==='after'||dy.kind==='buffer'||dy.kind==='light'?info:months[month(d)][0]+'阶段';
- return <section className={'hero '+(quiet?'relax':'')}>
+ return <><section className={'hero '+(quiet?'relax':'')}>
     <Landscape rest={quiet}/>
     <div className="heroText">
       <button className="schoolLink" onClick={()=>open('school')}><GraduationCap size={18}/>{c.school.name}<span className="schoolDot">·</span>中药专硕<ChevronDown size={15}/></button>
@@ -22,10 +23,10 @@ function Hero(){
       <div className="herosub">{d!==here(today)&&<button className="returnhome" onClick={()=>selectDay(here(today))}><RotateCcw size={13}/>{today<start?'回首日':'今天'}</button>}
       {d===here(today)&&<span>{head}</span>}<i/>{marker}{d>=start&&d<=c.end&&<><i/><span>第 {diff(d,start)+1} 天</span></>}</div>
     </div>
- </section>;
+ </section><Garden day={dy} date={d===today?"今天":shortDate(d)}/></>;
 }
 
-export function DayTasks({d}){
+export function DayTasks({d,home=false}){
  const {plan,c,open,today,goTo,selectDay,changeTab}=useApp();
  const dy=plan.calendar[d],n=dy.n,done=dy.checked;
  const off=isOff(dy.kind),complete=n>0&&n===done;
@@ -51,7 +52,7 @@ export function DayTasks({d}){
    </div>
    {n>0&&<>
     <div className="taskprogress">
-     <Bar v={done} max={n}/>
+     {!home&&<Bar v={done} max={n}/>}
      <span><Clock3 size={15}/>{complete?'已完成':done?'还需约':'预计'} {hr(complete?dy.mins:dy.mins-dy.doneMins)}</span>
     </div>
     {dy.kind==='light'&&<div className="inlinehint"><Leaf size={15}/>已减量，只留一件小事。</div>}
@@ -93,7 +94,7 @@ export function Daily(){
   <div className="col">
     <Adaptive/><Hero/>
     <Week date={selected}/>
-    <DayTasks d={selected}/>
+    <DayTasks d={selected} home/>
     <div className="desktopDayNav between"><Btn icon={ChevronLeft} disabled={!plan.calendar[prev]} onClick={()=>selectDay(prev)}>前一天</Btn>
       <button className="textbtn" onClick={()=>selectDay(here(today))}>{today<start?'回到 1 月 15 日':'回到今天'}</button>
       <Btn disabled={!plan.calendar[next]} onClick={()=>selectDay(next)}>后一天<ChevronRight size={16}/></Btn></div>

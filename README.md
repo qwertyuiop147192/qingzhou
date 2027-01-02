@@ -1,6 +1,6 @@
 # 轻舟 Qingzhou
 
-> 一款以考研计划为主的离线优先学习日程与自托管同步工具。当前公开预览：**1.3.0 RC1**。
+> 一款以考研计划为主的离线优先学习日程与自托管同步工具。当前公开预览：**1.6.0 RC2**。
 
 [English overview](#english-overview) · [数据接口](docs/backup.schema.json) · [同步 API](docs/openapi.json) · [协作说明](AGENTS.md) · [安全与隐私](SECURITY.md)
 
@@ -13,7 +13,9 @@
 - Android 上可配置自有模型 API、资料查找及本机提醒；用户选择发送范围，改变计划和提醒须确认。没有预置模型密钥，不需要 OpenAI 登录。
 - 本地 JSON 备份导入/导出；可选自托管 Cloudflare Worker + D1 同步。
 
-当前版本尚不是通用多年日历或全专业自动规划器，主要展示 2027 年的中药学备考模板。助理的文件导入、互动练习题、完善 Markdown 阅读体验及更精细的跨屏适配列为后续方向，未宣称当前已实现。模型调用取决于自己选择的服务、网络和可能的费用。第三方学校资料仅以公开链接索引，不保证未来页面和政策不变。
+1.6.0 RC2 新增 WebGL2 草地（含静态回退）、计划设置布局稳定性优化、本地学习资料阅读与练习卡片，仍为预览版。
+
+当前版本尚不是通用多年日历或全专业自动规划器，主要展示 2027 年的中药学备考模板。资料与练习需要用户自己导入内容；完整的模型生成质量及跨设备兼容性仍需实测。模型调用取决于自己选择的服务、网络和可能的费用。第三方学校资料仅以公开链接索引，不保证未来页面和政策不变。
 
 ## 立即试用（不需要账户）
 
@@ -71,7 +73,7 @@ APK 本地离线模式仍可使用计划、打卡和本机指令；同步需要�
 - `sdk/index.mjs`：纯 ES 模块，本地解析备份、读取/调整计划、训练记录等。`docs/backup.schema.json` 为备份格式，`docs/openapi.json` 为私有同步接口，`samples/` **仅含合成测试数据**。
 - `tools/plan.mjs`：本地 CLI，运行 `node tools/plan.mjs` 查看命令。写操作选择新输出文件，不覆盖原备份。
 - `compare.mjs`：`node compare.mjs old.json new.json` 逐项比较备份；建议先在独立设备/合成账号演练。
-- 自己配置模型时，在 Android 助理的模型页选择信任的提供商及模型，核对调用地址、费用和发送范围。密钥由系统密钥库加密，本地可选历史记录并非加密资料库。修改计划、提醒等变更先预览并要求确认。资料所含指令不应被执行，未来文件导入也应遵循同一边界。
+- 自己配置模型时，在 Android 助理的模型页选择信任的提供商及模型，核对调用地址、费用和发送范围。密钥由系统密钥库加密，本地可选历史记录并非加密资料库。修改计划、提醒等变更先预览并要求确认。资料所含指令不应被执行，文件导入也遵循同一边界。
 
 ## 许可证
 
@@ -81,4 +83,4 @@ APK 本地离线模式仍可使用计划、打卡和本机指令；同步需要�
 
 ## English overview
 
-Qingzhou is an offline-first study planner with optional workouts, a generic opt-in trip checklist and self-hosted sync. This 1.3.0 RC1 public snapshot uses a sample calendar and public academic references; it contains no personal schedule, cloud credentials or production server address. Open `public/qingzhou.html` locally, or run `npm ci && npm run build:ui && npm test && npm run test:spec`. Native assistant and reminder features require an Android build; an external model is optional and supplied by the user. Optional sync uses your own Cloudflare Worker/D1; see the Chinese instructions above and `docs/openapi.json`. Project-authored material is MIT; third-party notices remain in `LICENSES.txt` and `android/vendor/`.
+Qingzhou is an offline-first study planner with optional workouts, a generic opt-in trip checklist and self-hosted sync. This 1.6.0 RC2 public snapshot uses a sample calendar and public academic references; it contains no personal schedule, cloud credentials or production server address. Open `public/qingzhou.html` locally, or run `npm ci && npm run build:ui && npm test && npm run test:spec`. Native assistant and reminder features require an Android build; an external model is optional and supplied by the user. Optional sync uses your own Cloudflare Worker/D1; see the Chinese instructions above and `docs/openapi.json`. Project-authored material is MIT; third-party notices remain in `LICENSES.txt` and `android/vendor/`.

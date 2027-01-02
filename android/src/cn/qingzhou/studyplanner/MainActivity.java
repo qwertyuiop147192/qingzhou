@@ -157,7 +157,16 @@ public final class MainActivity extends Activity {
         if(Build.VERSION.SDK_INT>=33)s.setAlgorithmicDarkeningAllowed(false);
         else if(Build.VERSION.SDK_INT>=29)s.setForceDark(WebSettings.FORCE_DARK_OFF);
         CookieManager.getInstance().setAcceptThirdPartyCookies(view,false);
-        view.setWebChromeClient(new WebChromeClient());
+        view.setWebChromeClient(new WebChromeClient(){
+            @Override public boolean onShowFileChooser(WebView v,ValueCallback<Uri[]> cb,FileChooserParams params){
+                if(documentCallback!=null){cb.onReceiveValue(null);return true;}
+                documentCallback=cb;
+                Intent pick=new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*");
+                pick.putExtra(Intent.EXTRA_MIME_TYPES,new String[]{"text/*","application/pdf","application/vnd.openxmlformats-officedocument.wordprocessingml.document","application/vnd.openxmlformats-officedocument.presentationml.presentation"});
+                try{startActivityForResult(pick,724);}catch(Exception e){documentCallback=null;cb.onReceiveValue(null);}
+                return true;
+            }
+        });
         view.setWebViewClient(new WebViewClient(){
             @Override public boolean shouldOverrideUrlLoading(WebView web,WebResourceRequest req){
                 if(HOME.equals(req.getUrl().toString()))return false;
@@ -286,8 +295,15 @@ public final class MainActivity extends Activity {
             }catch(Exception e){runOnUiThread(()->fileBusy=false);toast("不能准备备份，请检查可用空间。");}
         });
     }
+    private ValueCallback<Uri[]> documentCallback;
     @Override protected void onActivityResult(int code,int result,Intent data){
         super.onActivityResult(code,result,data);
+        if(code==724){
+            ValueCallback<Uri[]> cb=documentCallback;documentCallback=null;
+            Uri file=result==RESULT_OK&&data!=null?data.getData():null;
+            if(cb!=null)cb.onReceiveValue(file!=null&&"content".equals(file.getScheme())&&file.getAuthority()!=null&&!file.getAuthority().startsWith(getPackageName())?new Uri[]{file}:null);
+            return;
+        }
         if(code==AUTH){if(result==RESULT_OK&&cloud!=null)cloud.afterLogin(this);return;}
         if(code!=IMPORT&&code!=EXPORT)return;
         Uri uri=(data==null?null:data.getData());

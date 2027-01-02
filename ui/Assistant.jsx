@@ -1,3 +1,5 @@
+import {Cloudling} from './Garden.jsx';
+import {Paperclip,Settings,ArrowLeft} from 'lucide-react';
 import React,{useState,useEffect,useRef} from 'react';
 import {Sparkles,ArrowUp,Undo2,Bell,ShieldCheck,BookOpen,Settings2,RefreshCw,Check,Trash2,ChevronRight,AlertTriangle} from 'lucide-react';
 import {useApp,Sheet,Btn,IconBtn,CheckBox,Ext} from './common.jsx';
@@ -6,7 +8,8 @@ import {android,toPhone,watchPhone} from './android.js';
 import {dateToday,shortDate,start,dayTypeNames} from './engine.js';
 import {modelInput,modelPrompt,localCommand,decodeModel,planCommand,confirmCommand,canUndo,newId,todos,quietAt} from './assistantCore.js';
 
-const sections=[['chat','对话',Sparkles],['remind','提醒',Bell],['feed','资料',BookOpen],['model','模型',Settings2]];
+import {Study,Answer} from './Study.jsx';
+const sections=[['remind','提醒',Bell],['feed','资料管理',BookOpen],['model','模型配置',Settings2]];
 const timeText=n=>n?new Date(n).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}):'尚无';
 let lastChange=null;
 import {workout} from './fitness.js';
@@ -42,6 +45,8 @@ function TodoList({mutate}){
 }
 export function AssistantSheet(){
  const {close,selected,plan,c,today,goTo}=useApp();
+ const studyRequest=useRef(null);
+ const [dropped,setDropped]=useState(null);
  const [tab,select]=useState('chat'),[log,update]=useState(memory),[input,setInput]=useState(''),[proposal,propose]=useState(null);
  const [undo,remember]=useState(lastChange),[native,nativeSet]=useState({}),[hint,hintSet]=useState(''),[error,errorSet]=useState('');
  const [pending,setPending]=useState(false),[ai,useModel]=useState(enabled),[attach,setAttach]=useState(false),[out,preview]=useState(null);
@@ -78,9 +83,9 @@ export function AssistantSheet(){
       nativeSet(r);
      }catch{warn('本机配置读取失败。')}
     }),
-    watchPhone('assistError',msg=>{seq.current=null;setPending(false);sending.current=null;warn(msg)}),
+    watchPhone('assistError',msg=>{if(studyRequest.current){studyRequest.current.finish(null,msg);return}seq.current=null;setPending(false);sending.current=null;warn(msg)}),
     watchPhone('assistResponse',raw=>{
-      try{const r=JSON.parse(raw);if(!seq.current||seq.current.token!==r.token)return;
+      try{const r=JSON.parse(raw);if(studyRequest.current?.token===r.token&&studyRequest.current){studyRequest.current.finish(r.body);return}if(!seq.current||seq.current.token!==r.token)return;
        const previous=seq.current;seq.current=null;setPending(false);
        const text=r.body.trim().replace(/^```(?:json)?\s*(\{[\s\S]*\})\s*```$/i,'$1'),prompt=previous.prompt,source='个人助理';
        if(!text)throw new Error('模型未返回文字');
@@ -130,7 +135,7 @@ export function AssistantSheet(){
   if(!prompt||pending)return;
   try{
    if(ai){
-    if(!android||!native.model?.base)throw new Error('请先在「模型」保存服务地址与模型名。');
+    if(!android||!native.model?.base)throw new Error('请先在「设置 → 模型配置」保存服务地址与模型名。');
     const packet=({...native.model,prompt,input:JSON.stringify({...JSON.parse(modelInput(prompt,plan,selected,today,attach)),...(history?{history:log.filter(m=>m.source==='个人助理').slice(-3).map(m=>[m.prompt.slice(0,200),m.text.slice(0,420)])}:{})}),system:personalPrompt,token:newId()});if(packet.input.length>5000)throw new Error('附件过长，请关闭历史或进度');if(range===consent)ask(packet);else preview(packet);
    }else{
     show(localCommand(prompt,{plan,selected,today}),prompt,'本机');
@@ -138,7 +143,7 @@ export function AssistantSheet(){
    }
   }catch(e){warn(ai?e.message:'本机只支持计划指令。自由聊天请在模型页配置在线或本机模型，并启用对话。')}
  }
- function ask(out){
+ function ask(out){if(studyRequest.current){warn('请等待出题完成');return}
   if(seq.current||pending)return;setRetry(out.prompt);
   seq.current=out;setPending(true);preview(null);setInput('');
   post('ask',{base:out.base,model:out.model,system:out.system,input:out.input,token:out.token});
@@ -174,6 +179,10 @@ export function AssistantSheet(){
  }
  const submit=e=>{e.preventDefault();request(input)};
  const notice=(error||hint)?<div className={error?'aCaution':'aHint'} role={error?'alert':'status'}>{error||hint}</div>:null;
+ const chat=tab==='chat', settings=tab==='settings';
+ const tools=<div className="cloudTools">
+ {chat?<>{(!!log.length||pending||out)&&<Cloudling mini count={log.length} pending={pending}/>}<button type="button" onClick={()=>switchTab('study')}><BookOpen size={17}/>出题</button><button type="button" aria-label="助理设置" onClick={()=>switchTab('settings')}><Settings size={20}/></button></>:<button type="button" onClick={()=>switchTab(chat||settings||tab==='study'?'chat':'settings')}><ArrowLeft size={17}/>{settings||tab==='study'?'对话':'设置'}</button>}
+ </div>
  const foot=<div className="aFoot">
  {notice}
  {error&&retry&&tab==='chat'&&<button className="aClear" onClick={()=>{setInput(retry);allow('');notes('')}}>重试 · 填回原文，确认后再发（可能重复计费）</button>}
@@ -183,33 +192,39 @@ export function AssistantSheet(){
   {pending&&<div className="aFine" role="status">正在等待模型回复…</div>}
   {out?<div className="aRow"><Btn onClick={()=>preview(null)}>取消发送</Btn><Btn className="primary" onClick={()=>ask(out)}>仅发送一次</Btn><Btn onClick={()=>{allow(range);ask(out)}}>本次对话按此范围发送</Btn></div>:
    <form className="aComposer" onSubmit={submit}>
-    <textarea aria-label="给学习助理的需求" rows={2} maxLength={600} value={input} placeholder={ai?'输入消息…':'试试「把单词挪到周六」'} onChange={e=>setInput(e.target.value)} onKeyDown={e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'&&!e.nativeEvent.isComposing)submit(e)}}/>
+    <label className="clip"><Paperclip size={21}/><input type="file" aria-label="添加资料" accept=".pdf,.pptx,.docx,.txt,.md" onChange={e=>{const file=e.target.files[0];if(file){switchTab('study');setDropped(file)}}}/></label>
+    <textarea aria-label="给学习助理的需求" rows={2} maxLength={600} value={input} placeholder={ai?'输入消息…':'输入本机指令…'} onChange={e=>setInput(e.target.value)} onKeyDown={e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'&&!e.nativeEvent.isComposing)submit(e)}}/>
     <button type="submit" disabled={pending||!input.trim()} aria-label={ai?'发送消息':'生成建议'}><ArrowUp size={20}/></button>
    </form>}
   </>}
  </div>;
- return <Sheet title="学习助理" close={close} foot={tab==='chat'||notice?foot:null}>
- <div className="assistant" ref={anchor}>
-  <div className="aTabs">{sections.map(([id,name,Icon])=><button type="button" key={id} aria-pressed={tab===id} onClick={()=>switchTab(id)}><Icon size={16}/>{name}</button>)}</div>
-  {tab==='chat'&&<>
-    <details className="chatTools"><summary>{ai?native.model?.model:'本机指令'} · 进度、隐私与例句</summary><div className="aTitle"><div><div className="aOver">{shortDate(selected)} · {dayTypeNames[day.kind]}</div><h3>{day.n?'已完成 '+day.checked+' / '+day.n+' 项':'今天留些空白'}</h3></div><span className="aPill">{ai?'自选模型':'本机指令'}</span></div>
+ return <Sheet title="个人助理" tools={tools} close={close} foot={tab==='chat'||notice?foot:null}>
+ <div className="assistant" ref={anchor} onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();if(e.dataTransfer.files.length){switchTab('study');setDropped(e.dataTransfer.files[0])}}}>
+  {settings&&<div className="cloudMenu"><h3>助理设置</h3>{sections.map(([id,name,Icon])=><button key={id} onClick={()=>switchTab(id)}><Icon size={19}/>{name}<ChevronRight size={16}/></button>)}</div>}
+  <Study route={studyRequest} active={tab==='study'} dropped={dropped} clear={()=>setDropped(null)} model={native.model} post={post} busy={pending}/>
+  {settings&&<>
+    <details className="chatTools"><summary>{ai?native.model?.model:'本机指令'} · 对话设置</summary><div className="aTitle"><div><div className="aOver">{shortDate(selected)} · {dayTypeNames[day.kind]}</div><h3>{day.n?'已完成 '+day.checked+' / '+day.n+' 项':'今天留些空白'}</h3></div><span className="aPill">{ai?'自选模型':'本机指令'}</span></div>
     <div className="aFine">{today<start?'开课前，今天和明天按所选日推算。':'未写日期时使用所选日。'} 修改前会先给你看差异。</div>
     {android&&native.model?.base&&<div className="aBox tight"><Switch on={ai} set={x=>{useModel(x);preview(null);share(false);setAttach(false);propose(null)}}>默认自由聊天 · 外发消息，可能收费</Switch>
       {ai&&<><Switch on={history} set={x=>{share(x);preview(null)}}>附上最近三轮普通对话摘要（截取原文）</Switch><Switch on={attach} set={x=>{setAttach(x);preview(null)}}>附上所选日与本月进度</Switch><small>关闭模型可取消本次授权。对话历史留在当前页面。</small></>}</div>}
-    <div className="aQuick">{instructions.map((t,i)=><button key={t} onClick={()=>request(i===0?'所选日的复习清单':i===3?'机动日补漏安排':t)} disabled={pending}>{['复习清单','改成轻量日','背词挪到周六','机动日补漏','记个待办'][i]}</button>)}</div>
+    <div className="aQuick">{instructions.map((t,i)=><button key={t} onClick={()=>{switchTab('chat');request(i===0?'所选日的复习清单':i===3?'机动日补漏安排':t)}} disabled={pending}>{['复习清单','改成轻量日','背词挪到周六','机动日补漏','记个待办'][i]}</button>)}</div>
     {android&&<Switch on={keep} set={retain}>本机明文保留最近 10 轮，关闭即删除存档</Switch>}{android&&<Lookup post={post}/>}<TodoList mutate={mutate}/></details>
-    {!log.length&&!pending&&!out&&<div className="welcome"><h2>今天想先做什么？</h2><p>{ai?'聊聊生活、学习或任何好奇的事。':'本机仅支持计划指令。自由聊天请先配置模型。'}</p></div>}
-    {log.length>0&&<><div className="aBetween"><span className="aFine">{keep?'仅本机保存':'仅当前页面'}</span><button onClick={()=>{memory=[];update([]);preview(null);propose(null);notes('')}} className="aClear">清空对话</button></div>
+    {log.length>0&&<div className="aBetween"><span className="aFine">{keep?'仅本机保存':'仅当前页面'}</span><button onClick={()=>{memory=[];update([]);preview(null);propose(null);notes('')}} className="aClear">清空对话</button></div>
+}</>}
+    {chat&&<>
+
+    {!log.length&&!pending&&!out&&<div className="welcome"><Cloudling/><h2>今天想聊点什么？</h2><p>{ai?'聊聊近况，或发份资料一起练习。':'可用本机指令，或在设置里连接模型。'}</p></div>}
+    {log.length>0&&<>
      <div>{log.map((m,i)=><div className="aExchange" key={i}>
       {m.prompt&&<div className="aMine">{m.prompt}</div>}
       {m.tool==='sources'&&<Btn onClick={()=>switchTab('feed')}>查看学校官网与资料</Btn>}
       {m.tool==='search'&&<Lookup initial={m.prompt} post={post}/>}
-      <div className="aReply"><div className="aOver">{m.source} <button className="copyText" onClick={async()=>{try{await navigator.clipboard.writeText(m.text);notes('已复制')}catch{warn('请长按文字复制')}}}>复制</button></div>{m.text}
+      <div className="aReply"><Answer text={m.text}/><div className="aOver"><button className="copyText" onClick={async()=>{try{await navigator.clipboard.writeText(m.text);notes('已复制')}catch{warn('请长按文字复制')}}}>复制</button></div>
       {m.items?.map(t=><button key={t.id} onClick={()=>{goTo(t.date);close()}}><span>{shortDate(t.date)} · {t.title}</span><b>{t.mins} 分</b><ChevronRight size={14}/></button>)}</div>
      </div>)}</div></>}
     {pending&&<div className="aMine">{retry}</div>}{proposal&&<Compare value={proposal} accept={apply} cancel={()=>{propose(null);notes('已取消，计划未变。')}}/>}
     {out&&<div className="aBox aPreview"><div className="aOver">发送给外部模型 · 可能收费</div><h3>{out.model}</h3><p>{out.base}/chat/completions</p><p>本条文字、固定指令{attach?'及所选日与当月进度':''}。{history?'含最多三轮历史片段。':'不含历史消息。'}请勿输入隐私。关闭模型或改变范围后重新确认。</p><details><summary>查看发送内容</summary><pre>{JSON.stringify(JSON.parse(out.input),null,2)}</pre></details><details><summary>查看固定系统指令</summary><pre>{out.system}</pre></details></div>}
-    {!log.length&&!out&&<Explain>改计划前会展示差异，确认后可撤销。</Explain>}
+    
   </>}
   {tab==='remind'&&<Reminder current={native.reminders} draft={draft} setDraft={setDraft} save={saveReminder} previous={beforeReminder} post={post} warn={warn}/>}
   {tab==='feed'&&<Feed feed={native.feed} track={c.track} post={post}/>}
@@ -218,7 +233,7 @@ export function AssistantSheet(){
 }
 
 function Reminder({current,draft,setDraft,save,previous,post,warn}){
- if(!android)return <Explain>系统通知由安卓安装版在本机调度。请在安卓手机或平板的「学习助理 → 提醒」设置时间。本页面随时可以查看当天任务和复习清单。</Explain>;
+ if(!android)return <Explain>系统通知由安卓安装版在本机调度。请在安卓手机或平板的「个人助理 → 设置 → 提醒」设置时间。本页面随时可以查看当天任务和复习清单。</Explain>;
  const r=draft||current;
  if(!r)return <p>正在读取系统提醒…</p>;
  const edit=(k,v)=>setDraft({...r,[k]:v});
@@ -335,7 +350,7 @@ function ModelPanel({current,post,onClear}){
     {forget?<div className="aRow"><Btn onClick={()=>sure(false)}>取消</Btn><Btn onClick={()=>{onClear();sure(false);post('forget')}}>确认移除配置</Btn></div>:<button className="aClear" onClick={()=>sure(true)}>移除配置和密钥</button>}
   </>}
  </div>
- <Explain>配置后在「对话」单独启用并确认发送范围。外部模型需要联网，可能收费。不会在后台自动推理。密钥不进入进度同步和导出文件。</Explain>
+ <Explain>配置后在「设置 → 对话设置」单独启用并确认发送范围。外部模型需要联网，可能收费。不会在后台自动推理。密钥不进入进度同步和导出文件。</Explain>
  </>}
  </>
 }

@@ -115,4 +115,6 @@ class Guard extends React.Component{
  static getDerivedStateFromError(){return {failed:true}}
  render(){if(this.state.failed)return <div className="fallback"><Mark size={58}/><h1>轻舟</h1><p>页面没有完整载入，请重新打开。已保存的记录会保留。</p><Btn className="primary" onClick={()=>location.reload()}>重新载入</Btn></div>;return this.props.children}
 }
+import {watchSettings} from './meadow/plan-stable.js';
+watchSettings(document.getElementById('app'));
 createRoot(document.getElementById('app')).render(<Guard><App/></Guard>);

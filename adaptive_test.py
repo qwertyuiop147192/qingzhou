@@ -1,8 +1,7 @@
-import os
 from playwright.sync_api import sync_playwright
 from pathlib import Path
 with sync_playwright() as pw:
- b=pw.chromium.launch(channel=os.environ.get('QZ_TEST_BROWSER_CHANNEL','msedge'),args=['--disable-gpu','--renderer-process-limit=1'])
+ b=pw.chromium.launch(args=['--disable-gpu','--renderer-process-limit=1'])
  ctx=b.new_context(viewport=dict(width=360,height=800))
  t=ctx.new_page();ctx.set_default_timeout(8000)
  t.on('pageerror',lambda e:print(str(e)[:100]))

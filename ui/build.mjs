@@ -6,9 +6,10 @@ import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 const base=path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 process.chdir(base);
-const prod=await build({absWorkingDir:base,entryPoints:['ui/main.jsx'],bundle:true,minify:true,write:false,charset:'utf8',target:['safari15','chrome94'],define:{'process.env.NODE_ENV':JSON.stringify('production')},legalComments:'inline'});
+const reader=(await build({entryPoints:['ui/reader.js'],plugins:[{name:'pdf-in-reader',setup(b){b.onLoad({filter:/pdf\.worker\.mjs$/},({path})=>({contents:fs.readFileSync(path,'utf8').replace('this.initializeFromPort(self);','/* Modified for Qingzhou: use loopback only. */')}))}}],bundle:true,write:false,format:'iife',minify:true,legalComments:'inline',define:{'import.meta.url':'"about:blank"'}})).outputFiles[0].text;
+const prod=await build({absWorkingDir:base,loader:{'.webp':'dataurl','.css':'text'},entryPoints:['ui/main.jsx'],bundle:true,minify:true,write:false,charset:'utf8',target:['safari15','chrome94'],define:{QZ_READER:JSON.stringify(reader),'process.env.NODE_ENV':JSON.stringify('production')},legalComments:'inline'});
 const script=prod.outputFiles[0].text.replace(/<\/script/gi,'<\\/script');
-const css=['base','day','views','sheets','mobile','glass','fitness','travel','assistant'].map(k=>fs.existsSync('ui/'+k+'.css')?fs.readFileSync('ui/'+k+'.css','utf8'):'').join('\n');
+const css=['base','day','views','sheets','mobile','glass','fitness','travel','assistant','study','aurora'].map(k=>fs.existsSync('ui/'+k+'.css')?fs.readFileSync('ui/'+k+'.css','utf8'):'').join('\n');
 const mark=fs.readFileSync('ui/art.jsx','utf8').match(/markSvg='([^']+)'/)[1];
 fs.writeFileSync('public/favicon.svg',mark);
 for(const size of [180,192,512]){
@@ -18,8 +19,8 @@ for(const size of [180,192,512]){
 }
 const appIcon=fs.readFileSync('public/mark-192.png').toString('base64');
 const meta='<!doctype html><html lang="zh-CN" data-finish="glass"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#e2f2f5"><meta name="description" content="2028 研考 · 中药专硕备考日程、打卡清单、月度目标和书房"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="轻舟"><meta name="referrer" content="no-referrer"><title>轻舟 · 考研日程</title>';
-const notices=(fs.readFileSync('LICENSE','utf8')+'\n\n'+fs.readFileSync('LICENSES.txt','utf8')).replace(/<\/script/gi,'<\\/script');
-const body='<style>'+css+'</style></head><body><div id="app"><div class="fallback">'+mark+'<h1>轻舟 · 考研日程</h1><p>正在展开日程…</p><noscript>请用支持 JavaScript 的浏览器打开此页。</noscript></div></div><script>'+script+'</script><script type="text/plain" id="third-party-notices">'+notices+'</script></body></html>';
+const notices=['Practice','moss-switch'].map(k=>fs.readFileSync('android/vendor/'+k+'-LICENSE.txt','utf8')).join('\n\n').replaceAll('&','&amp;').replaceAll('<','&lt;');
+const body='<template id="practice-licenses">'+notices+'</template><style>'+css+'</style></head><body><div id="app"><div class="fallback">'+mark+'<h1>轻舟 · 考研日程</h1><p>正在展开日程…</p><noscript>请用支持 JavaScript 的浏览器打开此页。</noscript></div></div><script>'+script+'</script></body></html>';
 const online=meta+'<meta name="qz" content="QZ_BROWSER_SCOPE"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/mark-180.png"><link rel="manifest" href="/manifest.webmanifest">'+body;
 const offline=meta+'<meta name="qz" content="file"><link rel="icon" href="data:image/png;base64,'+appIcon+'">'+body;
 fs.writeFileSync('public/qingzhou.html',offline);
